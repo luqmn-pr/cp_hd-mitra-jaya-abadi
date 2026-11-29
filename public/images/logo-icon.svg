@@ -1,18 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" fill="none">
-    <!-- Outer Circle / Ring -->
-    <circle cx="40" cy="40" r="37" fill="#FFFFFF" stroke="#0B5C9E" stroke-width="4.5"/>
-    
-    <!-- Latitude Lines -->
-    <ellipse cx="40" cy="40" rx="37" ry="16" fill="none" stroke="#0B5C9E" stroke-width="3"/>
-    <line x1="3" y1="40" x2="77" y2="40" stroke="#0B5C9E" stroke-width="3"/>
-    
-    <!-- Longitude Lines -->
-    <ellipse cx="40" cy="40" rx="16" ry="37" fill="none" stroke="#0B5C9E" stroke-width="3"/>
-    <line x1="40" y1="3" x2="40" y2="77" stroke="#0B5C9E" stroke-width="3"/>
-    
-    <!-- Center Emblem / Shield -->
-    <circle cx="40" cy="40" r="22" fill="#FFFFFF" stroke="#0B5C9E" stroke-width="3"/>
-    
-    <!-- HD Monogram in Red -->
-    <text x="40" y="48" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-weight="900" font-size="20" fill="#E30613" text-anchor="middle" letter-spacing="-0.5">HD</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" fill="none">
+    <defs>
+        <clipPath id="outerRingInner">
+            <circle cx="130" cy="130" r="117"/>
+        </clipPath>
+        <clipPath id="globeClip">
+            <circle cx="130" cy="130" r="95"/>
+        </clipPath>
+    </defs>
+
+    <!-- Off-white outer ring background -->
+    <circle cx="130" cy="130" r="118.5" fill="#F6F6F7"/>
+
+    <!-- Inner Blue Globe + White Grid Lines -->
+    <g clip-path="url(#globeClip)">
+        <circle cx="130" cy="130" r="95" fill="#3A4098"/>
+
+        <!-- Vertical Centerline & Meridian Ellipse -->
+        <line x1="130" y1="30" x2="130" y2="230" stroke="#FFFFFF" stroke-width="7"/>
+        <ellipse cx="130" cy="130" rx="46" ry="95" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+
+        <!-- Upper & Lower Curved Latitude Parallels -->
+        <path d="M 35 64 Q 130 98 225 64" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+        <path d="M 35 196 Q 130 162 225 196" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+    </g>
+
+    <!-- Horizontal White Band across the middle (clipped inside outer blue border) -->
+    <g clip-path="url(#outerRingInner)">
+        <rect x="0" y="99" width="260" height="62" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Outer Blue Ring Border -->
+    <circle cx="130" cy="130" r="118.5" fill="none" stroke="#3A4098" stroke-width="3.5"/>
+
+    <!-- Heavy Slab-Serif Red "HD" Monogram -->
+    <!-- Letter H -->
+    <path fill="#EB323A" d="M 81 108 H 103 V 115 H 100 V 125 H 110 V 115 H 107 V 108 H 129 V 115 H 125 V 143 H 129 V 150 H 107 V 143 H 110 V 132 H 100 V 143 H 103 V 150 H 81 V 143 H 85 V 115 H 81 Z"/>
+
+    <!-- Letter D -->
+    <path fill="#EB323A" fill-rule="evenodd" d="M 133 108 H 158 C 173 108 180 116 180 129 C 180 142 173 150 158 150 H 133 V 143 H 137 V 115 H 133 Z M 153 116 V 142 H 157 C 162 142 164 137 164 129 C 164 121 162 116 157 116 Z"/>
 </svg>
