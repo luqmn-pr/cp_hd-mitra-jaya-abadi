@@ -175,7 +175,7 @@
                         </div>
 
                         <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-                            <div class="font-bold text-white text-sm">4. Pengadaan Barang &amp; Jasa</div>
+                            <div class="font-bold text-white text-sm">4. Pengadaan Barang &amp; Jasa Lainnya</div>
                             <div class="text-xs text-slate-300 mt-1 leading-relaxed">Plakat kristal 3D laser, plakat kayu kuningan timbul, medali wisuda, suvenir, merchandise, dan perlengkapan kegiatan.</div>
                         </div>
                     </div>

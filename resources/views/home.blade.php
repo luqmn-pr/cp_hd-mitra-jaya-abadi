@@ -32,7 +32,7 @@
                 </p>
 
                 <p class="mt-2.5 text-sm sm:text-base lg:text-[15.5px] text-slate-700 font-normal leading-relaxed max-w-xl">
-                    Dari pengembangan sistem informasi, konveksi, pengadaan barang dan jasa, hingga percetakan, <strong class="text-[#0F172A] font-semibold">HD&nbsp;Mitra&nbsp;Jaya&nbsp;Abadi</strong> hadir sebagai mitra terpercaya untuk mendukung kebutuhan Anda.
+                    Dari pengembangan sistem informasi, konveksi, percetakan, serta pengadaan barang dan jasa lainnya, <strong class="text-[#0F172A] font-semibold">HD&nbsp;Mitra&nbsp;Jaya&nbsp;Abadi</strong> hadir sebagai mitra terpercaya untuk mendukung kebutuhan Anda, khususnya di lingkungan perguruan tinggi.
                 </p>
 
                 <!-- Action Button: Soft Light Gray Pill with 4-square Grid Icon (Unified Slate Style) -->
@@ -141,7 +141,7 @@
             <!-- Right: Balanced Editorial Narrative (6 cols) -->
             <div class="lg:col-span-6 flex flex-col justify-center">
                 <h2 class="text-xl sm:text-2xl lg:text-[1.85rem] xl:text-[2rem] font-bold text-[#0F172A] leading-snug mb-3.5 tracking-tight">
-                    Jasa Pengadaan &amp; Konveksi Kampus Berkualitas di Kota Bandung.
+                    Jasa Pengadaan di Perguruan Tinggi Yang Berkualitas di Kota Bandung.
                 </h2>
 
                 <div class="space-y-3 text-xs sm:text-sm lg:text-[14px] xl:text-[15px] text-slate-700 leading-relaxed font-normal">
@@ -300,10 +300,10 @@
                     <!-- Card Body -->
                     <div class="p-5">
                         <h3 class="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#2B3990] transition-colors leading-snug">
-                            Pengadaan Barang &amp; Jasa
+                            Pengadaan Barang &amp; Jasa Lainnya
                         </h3>
                         <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed mt-2 font-normal">
-                            Menyediakan solusi pengadaan barang dan jasa untuk mendukung kebutuhan akademik, operasional, serta penyelenggaraan kegiatan institusi, meliputi plakat, suvenir, merchandise, perlengkapan wisuda, dan berbagai kebutuhan lainnya sesuai spesifikasi pelanggan.
+                            Menyediakan solusi pengadaan barang dan jasa untuk mendukung kebutuhan akademik, operasional, serta penyelenggaraan kegiatan di perguruan tinggi.
                         </p>
                     </div>
                 </div>
@@ -386,7 +386,7 @@
             <button type="button" 
                     data-filter="pengadaan-barang-jasa-lainnya" 
                     class="portfolio-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-[#334155] border border-slate-200 hover:border-[#2B3990] hover:text-[#2B3990]">
-                Pengadaan Barang &amp; Jasa
+                Pengadaan Barang &amp; Jasa Lainnya
             </button>
         </div>
 
@@ -476,7 +476,7 @@
                 Klien &amp; Mitra Kami
             </h2>
             <p class="text-xs sm:text-sm lg:text-[15px] text-[#334155] mt-3 leading-relaxed font-normal">
-                Dipercaya oleh berbagai perguruan tinggi dan institusi dalam memenuhi kebutuhan akademik, operasional, pengadaan barang dan jasa, serta pengembangan solusi digital. Kami berkomitmen membangun hubungan profesional yang berlandaskan kualitas, kepercayaan, dan kepuasan pelanggan.
+                Dipercaya oleh berbagai perguruan tinggi dan institusi dalam memenuhi kebutuhan akademik dan operasional. Kami berkomitmen membangun hubungan profesional yang berlandaskan kualitas, kepercayaan, dan kepuasan pelanggan.
             </p>
         </div>
 

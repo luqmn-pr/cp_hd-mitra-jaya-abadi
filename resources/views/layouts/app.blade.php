@@ -224,7 +224,7 @@
                         </li>
                         <li>
                             <a href="{{ route('service.detail', 'pengadaan-barang-jasa-lainnya') }}" class="hover:text-[#2B3990] transition-colors">
-                                Pengadaan Barang &amp; Jasa
+                                Pengadaan Barang &amp; Jasa Lainnya
                             </a>
                         </li>
                     </ul>
@@ -235,11 +235,10 @@
                     <h3 class="text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-4">TAUTAN CEPAT</h3>
                     <ul class="space-y-2.5 text-sm text-[#475569]">
                         <li><a href="{{ route('home') }}#beranda" class="hover:text-[#2B3990] transition-colors">Beranda</a></li>
-                        <li><a href="{{ route('home') }}#tentang-kami" class="hover:text-[#2B3990] transition-colors">Profil Perusahaan</a></li>
+                        <li><a href="{{ route('home') }}#tentang-kami" class="hover:text-[#2B3990] transition-colors">Tentang Kami</a></li>
                         <li><a href="{{ route('home') }}#layanan" class="hover:text-[#2B3990] transition-colors">Layanan Kami</a></li>
-                        <li><a href="{{ route('home') }}#portofolio" class="hover:text-[#2B3990] transition-colors">Portofolio Perusahaan</a></li>
-                        <li><a href="{{ route('home') }}#mitra" class="hover:text-[#2B3990] transition-colors">Klien &amp; Mitra</a></li>
-                        <li><a href="{{ route('home') }}#kontak" class="hover:text-[#2B3990] transition-colors">Hubungi Kami</a></li>
+                        <li><a href="{{ route('home') }}#portofolio" class="hover:text-[#2B3990] transition-colors">Portofolio</a></li>
+                        <li><a href="{{ route('home') }}#kontak" class="hover:text-[#2B3990] transition-colors">Kontak</a></li>
                     </ul>
                 </div>
 
