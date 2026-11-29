@@ -24,8 +24,8 @@
 </head>
 <body class="bg-white text-[#334155] font-sans antialiased selection:bg-[#EBF3FE] selection:text-[#2B3990]">
 
-    <!-- Header / Navigation (Clean, Airy, Centered Links, Official Company Logo) -->
-    <header class="w-full bg-white transition-all duration-200">
+    <!-- Header / Navigation (Sticky on scroll, seamless borderless at top) -->
+    <header id="main-navbar" class="sticky top-0 z-40 w-full bg-white border-b border-transparent transition-all duration-300">
         <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12 pt-6 pb-3">
             <div class="flex items-center justify-between">
                 
@@ -312,6 +312,21 @@
         document.querySelectorAll('.mobile-nav-link').forEach(link => {
             link.addEventListener('click', () => toggleMenu(false));
         });
+
+        // Sticky navbar scroll appearance (seamless borderless at top, subtle divider/shadow on scroll)
+        const navbar = document.getElementById('main-navbar');
+        function updateNavbarOnScroll() {
+            if (!navbar) return;
+            if (window.scrollY > 12) {
+                navbar.classList.remove('bg-white', 'border-transparent');
+                navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'border-slate-200/80', 'shadow-xs');
+            } else {
+                navbar.classList.add('bg-white', 'border-transparent');
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'border-slate-200/80', 'shadow-xs');
+            }
+        }
+        window.addEventListener('scroll', updateNavbarOnScroll, { passive: true });
+        updateNavbarOnScroll();
     </script>
 </body>
 </html>
