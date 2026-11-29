@@ -10,10 +10,10 @@
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
         <span class="section-kicker">PROFIL PERUSAHAAN</span>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F172A] tracking-tight mt-1">Tentang Kami</h1>
-        <p class="text-[#64748B] text-base sm:text-lg max-w-2xl mt-4 leading-relaxed font-normal">
+        <p class="text-[#334155] text-base sm:text-lg max-w-2xl mt-4 leading-relaxed font-normal">
             Mengenal komitmen {{ $settings->company_name ?? 'CV. HD Mitra Jaya Abadi' }} dalam menghadirkan <em>Service Excellent</em> untuk perguruan tinggi dan instansi.
         </p>
-        <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#64748B] mt-6 font-medium">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#475569] mt-6 font-medium">
             <a href="{{ route('home') }}" class="hover:text-[#2B3990] transition-colors">Beranda</a>
             <span class="text-slate-300">/</span>
             <span class="text-[#0F172A] font-semibold">Tentang Kami</span>
@@ -34,7 +34,7 @@
                         "Memegang Teguh Prinsip Kejujuran, Integritas, dan Kualitas"
                     </h2>
                     
-                    <div class="space-y-4 text-sm sm:text-base text-[#475569] leading-relaxed font-normal">
+                    <div class="space-y-4 text-sm sm:text-base text-[#334155] leading-relaxed font-normal">
                         <p>
                             <em>"Kepada Para Mitra, Pelanggan, dan Rekan Bisnis yang Terhormat,"</em>
                         </p>
@@ -69,7 +69,7 @@
                     <span class="mt-4 text-xs font-bold text-[#0F172A] uppercase tracking-wider">
                         {{ $settings?->company_name ?? 'CV. HD Mitra Jaya Abadi' }}
                     </span>
-                    <span class="text-xs text-[#64748B] mt-0.5">
+                    <span class="text-xs text-[#475569] mt-0.5">
                         Bandung, Jawa Barat · Didirikan {{ $settings->established_date ?? 'Agustus 2021' }}
                     </span>
                 </div>
@@ -91,15 +91,15 @@
                     Mitra Terpercaya Pengadaan &amp; Solusi Institusi
                 </h2>
                 
-                <p class="text-[#475569] text-base leading-relaxed mb-5 font-normal">
+                <p class="text-[#334155] text-base leading-relaxed mb-5 font-normal">
                     <strong>CV. HD MITRA JAYA ABADI</strong> adalah badan usaha resmi yang bergerak dalam bidang penyediaan jasa pengadaan terpadu, meliputi percetakan dokumen, konveksi garmen, pengadaan barang &amp; jasa umum, serta pengembangan sistem informasi institusi.
                 </p>
 
-                <p class="text-[#475569] text-base leading-relaxed mb-5 font-normal">
+                <p class="text-[#334155] text-base leading-relaxed mb-5 font-normal">
                     Didirikan pada <strong>Agustus tahun 2021</strong> di Kota Bandung, perusahaan kami secara konsisten memposisikan diri sebagai mitra strategis bagi institusi pendidikan tinggi (universitas, institut, sekolah tinggi, politeknik, dan akademi) serta instansi pemerintah.
                 </p>
 
-                <p class="text-[#475569] text-base leading-relaxed mb-6 font-normal">
+                <p class="text-[#334155] text-base leading-relaxed mb-6 font-normal">
                     Kekuatan utama kami diperkuat oleh tenaga <strong>“Pelayanan Relasi” (Account Executive)</strong> yang menangani setiap proses pekerjaan secara bertanggung jawab, responsif, dan profesional. Tim Pelayanan Relasi kami siap mendampingi mitra mulai dari perencanaan spesifikasi bahan, penyusunan RAB yang transparan, hingga kelengkapan berkas pertanggungjawaban SPJ.
                 </p>
 
@@ -115,11 +115,11 @@
                     </div>
                     <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
                         <div class="bg-white p-3 rounded-xl border border-[#E2E8F0]">
-                            <span class="text-[#64748B] block text-xs uppercase tracking-wider mb-0.5">Bentuk Usaha</span>
+                            <span class="text-[#475569] block text-xs uppercase tracking-wider mb-0.5">Bentuk Usaha</span>
                             <strong class="text-[#0F172A]">Persekutuan Komanditer (CV)</strong>
                         </div>
                         <div class="bg-white p-3 rounded-xl border border-[#E2E8F0]">
-                            <span class="text-[#64748B] block text-xs uppercase tracking-wider mb-0.5">Nomor Induk Berusaha (NIB)</span>
+                            <span class="text-[#475569] block text-xs uppercase tracking-wider mb-0.5">Nomor Induk Berusaha (NIB)</span>
                             <div class="flex items-center justify-between">
                                 <strong class="text-[#0F172A] font-mono">{{ $settings->nib ?? '2008210031124' }}</strong>
                                 <button type="button" 
@@ -130,18 +130,18 @@
                             </div>
                         </div>
                         <div class="bg-white p-3 rounded-xl border border-[#E2E8F0]">
-                            <span class="text-[#64748B] block text-xs uppercase tracking-wider mb-0.5">Akta Notaris</span>
+                            <span class="text-[#475569] block text-xs uppercase tracking-wider mb-0.5">Akta Notaris</span>
                             <strong class="text-[#0F172A]">{{ $settings->notary_deed ?? 'Tina Martina, S.H., M.KN.' }}</strong>
                         </div>
                         <div class="bg-white p-3 rounded-xl border border-[#E2E8F0]">
-                            <span class="text-[#64748B] block text-xs uppercase tracking-wider mb-0.5">Waktu Pendirian</span>
+                            <span class="text-[#475569] block text-xs uppercase tracking-wider mb-0.5">Waktu Pendirian</span>
                             <strong class="text-[#0F172A]">{{ $settings->established_date ?? 'Agustus 2021' }}</strong>
                         </div>
                     </div>
 
                     @if(!empty($settings?->address))
-                        <div class="mt-4 pt-4 border-t border-[#E2E8F0] text-xs text-[#475569]">
-                            <span class="text-[#64748B] block text-xs uppercase tracking-wider mb-0.5">Alamat Kantor &amp; Workshop</span>
+                        <div class="mt-4 pt-4 border-t border-[#E2E8F0] text-xs text-[#334155]">
+                            <span class="text-[#475569] block text-xs uppercase tracking-wider mb-0.5">Alamat Kantor &amp; Workshop</span>
                             <span class="text-[#0F172A] font-medium">{{ $settings->address }}</span>
                         </div>
                     @endif
@@ -160,23 +160,23 @@
 
                     <div class="space-y-4">
                         <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-                            <div class="font-bold text-white text-sm">1. Percetakan Kampus</div>
-                            <div class="text-xs text-slate-300 mt-1 leading-relaxed">Map ijazah emboss foil emas, majalah profil, buku wisuda, modul ajar, dan amplop kop surat dinas.</div>
+                            <div class="font-bold text-white text-sm">1. Sistem Informasi &amp; Solusi Digital</div>
+                            <div class="text-xs text-slate-300 mt-1 leading-relaxed">SIAKAD terintegrasi PDDIKTI, SIMPEG kepegawaian, E-Arsip digital, repository, sistem persuratan, dan website institusi.</div>
                         </div>
 
                         <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-                            <div class="font-bold text-white text-sm">2. Konveksi &amp; Garment</div>
-                            <div class="text-xs text-slate-300 mt-1 leading-relaxed">Paket toga wisuda lengkap (jubah, samir, topi), jas almamater kampus, kaos PKKMB, dan seragam medis.</div>
+                            <div class="font-bold text-white text-sm">2. Konveksi &amp; Busana Akademik</div>
+                            <div class="text-xs text-slate-300 mt-1 leading-relaxed">Paket toga wisuda lengkap (jubah, samir, topi), jas almamater kampus, seragam kerja, jaket, jersey, dan atribut akademik.</div>
                         </div>
 
                         <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-                            <div class="font-bold text-white text-sm">3. Pengadaan Barang &amp; Jasa</div>
-                            <div class="text-xs text-slate-300 mt-1 leading-relaxed">Plakat kristal 3D laser, plakat kayu kuningan timbul, medali wisuda cor, dan cinderamata tumbler custom gift box.</div>
+                            <div class="font-bold text-white text-sm">3. Percetakan &amp; Produk Kreatif</div>
+                            <div class="text-xs text-slate-300 mt-1 leading-relaxed">Map ijazah emboss foil emas, majalah profil, buku wisuda, sertifikat, brosur, dan kebutuhan cetak institusional.</div>
                         </div>
 
                         <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-                            <div class="font-bold text-white text-sm">4. Sistem Informasi Kampus</div>
-                            <div class="text-xs text-slate-300 mt-1 leading-relaxed">SIAKAD terintegrasi PDDIKTI, SIMPEG kepegawaian, E-Arsip digital LLDIKTI IV, dan portal PMB online.</div>
+                            <div class="font-bold text-white text-sm">4. Pengadaan Barang &amp; Jasa</div>
+                            <div class="text-xs text-slate-300 mt-1 leading-relaxed">Plakat kristal 3D laser, plakat kayu kuningan timbul, medali wisuda, suvenir, merchandise, dan perlengkapan kegiatan.</div>
                         </div>
                     </div>
                 </div>
@@ -203,7 +203,7 @@
             <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-[#E2E8F0]">
                 <span class="text-xs font-mono font-bold text-[#2B3990] bg-[#EBF3FE] px-2.5 py-1 rounded-md mb-4 inline-block">01</span>
                 <h3 class="text-base font-bold text-[#0F172A] mb-2">Konsultasi KAK &amp; RAB</h3>
-                <p class="text-xs text-[#64748B] leading-relaxed">
+                <p class="text-xs text-[#334155] leading-relaxed">
                     Pembahasan Kerangka Acuan Kerja (KAK), penentuan volume kebutuhan, dan penyusunan estimasi anggaran biaya (RAB) yang transparan.
                 </p>
             </div>
@@ -211,7 +211,7 @@
             <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-[#E2E8F0]">
                 <span class="text-xs font-mono font-bold text-[#2B3990] bg-[#EBF3FE] px-2.5 py-1 rounded-md mb-4 inline-block">02</span>
                 <h3 class="text-base font-bold text-[#0F172A] mb-2">Sampel &amp; Approval Bahan</h3>
-                <p class="text-xs text-[#64748B] leading-relaxed">
+                <p class="text-xs text-[#334155] leading-relaxed">
                     Pengiriman sampel fisik bahan (kain toga, map ijazah kulit ASE, warna foil emas) untuk persetujuan panitia sebelum produksi massal.
                 </p>
             </div>
@@ -219,7 +219,7 @@
             <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-[#E2E8F0]">
                 <span class="text-xs font-mono font-bold text-[#2B3990] bg-[#EBF3FE] px-2.5 py-1 rounded-md mb-4 inline-block">03</span>
                 <h3 class="text-base font-bold text-[#0F172A] mb-2">Produksi &amp; Quality Control</h3>
-                <p class="text-xs text-[#64748B] leading-relaxed">
+                <p class="text-xs text-[#334155] leading-relaxed">
                     Pengerjaan di workshop dengan pengawasan standar mutu ketat, jahitan rapi, dan timeline terjadwal sebelum hari pelaksanaan acara.
                 </p>
             </div>
@@ -227,7 +227,7 @@
             <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-[#E2E8F0]">
                 <span class="text-xs font-mono font-bold text-[#2B3990] bg-[#EBF3FE] px-2.5 py-1 rounded-md mb-4 inline-block">04</span>
                 <h3 class="text-base font-bold text-[#0F172A] mb-2">BAST &amp; SPJ Lengkap</h3>
-                <p class="text-xs text-[#64748B] leading-relaxed">
+                <p class="text-xs text-[#334155] leading-relaxed">
                     Pengiriman aman ke kampus disertai Berita Acara Serah Terima (BAST), faktur pajak resmi, kwitansi, dan kelengkapan SPJ keuangan.
                 </p>
             </div>
@@ -251,7 +251,7 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
                 </div>
                 <h3 class="text-xl font-bold text-[#0F172A] mb-3">Visi Kami</h3>
-                <p class="text-[#475569] text-sm sm:text-base leading-relaxed font-normal">
+                <p class="text-[#334155] text-sm sm:text-base leading-relaxed font-normal">
                     Menjadi solusi terpercaya dan terdepan dalam bidang jasa dengan memberikan pelayanan terbaik dan mengutamakan kepuasan pelanggan serta berkontribusi positif dalam pembangunan industri di Indonesia.
                 </p>
             </div>
@@ -262,7 +262,7 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                 </div>
                 <h3 class="text-xl font-bold text-[#0F172A] mb-3">Misi Kami</h3>
-                <ul class="text-[#475569] space-y-3 text-xs sm:text-sm leading-relaxed font-normal">
+                <ul class="text-[#334155] space-y-3 text-xs sm:text-sm leading-relaxed font-normal">
                     <li class="flex items-start gap-2.5">
                         <span class="text-[#2B3990] font-bold">✓</span>
                         <span>Memberikan layanan jasa berkualitas tinggi dalam bidang percetakan, konveksi, pengadaan barang/jasa, dan sistem informasi.</span>
@@ -291,11 +291,11 @@
     <div class="max-w-4xl mx-auto px-4">
         <span class="section-kicker text-[#2B3990]">PELAYANAN RELASI</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-[#0F172A] tracking-tight">Mari Bersinergi Bersama Kami</h2>
-        <p class="text-[#475569] text-sm sm:text-base mt-4 max-w-xl mx-auto leading-relaxed font-normal">
+        <p class="text-[#334155] text-sm sm:text-base mt-4 max-w-xl mx-auto leading-relaxed font-normal">
             Percayakan pengadaan institusi Anda kepada mitra yang berpengalaman, berizin resmi, dan mengedepankan Service Excellent.
         </p>
         @php
-            $rawWa = $settings->whatsapp ?? '081222569863';
+            $rawWa = $settings->whatsapp ?? '081220005260';
             $waClean = preg_replace('/[^0-9]/', '', $rawWa);
             if (str_starts_with($waClean, '0')) {
                 $waClean = '62' . substr($waClean, 1);

@@ -10,10 +10,10 @@
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
         <span class="section-kicker">BIDANG LAYANAN RESMI</span>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F172A] tracking-tight mt-1">Layanan Kami</h1>
-        <p class="text-[#64748B] text-base sm:text-lg max-w-2xl mt-4 leading-relaxed font-normal">
+        <p class="text-[#334155] text-base sm:text-lg max-w-2xl mt-4 leading-relaxed font-normal">
             Empat pilar layanan terpadu yang dirancang untuk menjawab seluruh kebutuhan pengadaan, konveksi seragam, dokumen cetak, dan digitalisasi institusi Anda.
         </p>
-        <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#64748B] mt-6 font-medium">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#475569] mt-6 font-medium">
             <a href="{{ route('home') }}" class="hover:text-[#2B3990] transition-colors">Beranda</a>
             <span class="text-slate-300">/</span>
             <span class="text-[#0F172A] font-semibold">Layanan</span>
@@ -64,7 +64,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="{{ $serviceIcons[$service->slug] ?? 'M5 13l4 4L19 7' }}"/>
                                         </svg>
                                     </div>
-                                    <span class="text-xs font-mono font-semibold text-[#64748B] bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#E2E8F0]">
+                                    <span class="text-xs font-mono font-semibold text-[#475569] bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#E2E8F0]">
                                         0{{ $index++ }}
                                     </span>
                                 </div>
@@ -74,16 +74,16 @@
                                 {{ $service->name }}
                             </h2>
 
-                            <p class="text-[#475569] text-sm sm:text-base leading-relaxed mb-6 font-normal">
+                            <p class="text-[#334155] text-sm sm:text-base leading-relaxed mb-6 font-normal">
                                 {{ $service->short_description }}
                             </p>
 
                             <!-- Features list -->
                             @if($service->features->isNotEmpty())
                                 <div class="space-y-3 mb-8 pt-6 border-t border-[#F8FAFC]">
-                                    <div class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Cakupan Produk &amp; Solusi:</div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-[#475569]">Cakupan Produk &amp; Solusi:</div>
                                     @foreach($service->features->take(4) as $feature)
-                                        <div class="flex items-start gap-2.5 text-xs sm:text-sm text-[#475569]">
+                                        <div class="flex items-start gap-2.5 text-xs sm:text-sm text-[#334155]">
                                             <div class="w-4 h-4 rounded-full bg-[#EBF3FE] text-[#2B3990] flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
                                                 ✓
                                             </div>
@@ -102,7 +102,7 @@
                             </a>
 
                             @php
-                                $rawWaItem = $settings->whatsapp ?? '081222569863';
+                                $rawWaItem = $settings->whatsapp ?? '081220005260';
                                 $waCleanItem = preg_replace('/[^0-9]/', '', $rawWaItem);
                                 if (str_starts_with($waCleanItem, '0')) {
                                     $waCleanItem = '62' . substr($waCleanItem, 1);
@@ -127,11 +127,11 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
         <span class="section-kicker text-[#2B3990]">PENGADAAN KHUSUS</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">Butuh Pengadaan Sesuai Kerangka Acuan Kerja (KAK)?</h2>
-        <p class="text-sm sm:text-base text-[#475569] mt-3 max-w-xl mx-auto leading-relaxed">
+        <p class="text-sm sm:text-base text-[#334155] mt-3 max-w-xl mx-auto leading-relaxed">
             Tim Pelayanan Relasi kami siap berkoordinasi langsung dengan bagian pengadaan, fakultas, atau panitia wisuda kampus Anda.
         </p>
         @php
-            $rawWaServices = $settings->whatsapp ?? '081222569863';
+            $rawWaServices = $settings->whatsapp ?? '081220005260';
             $waCleanServices = preg_replace('/[^0-9]/', '', $rawWaServices);
             if (str_starts_with($waCleanServices, '0')) {
                 $waCleanServices = '62' . substr($waCleanServices, 1);

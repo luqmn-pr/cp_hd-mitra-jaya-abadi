@@ -14,7 +14,7 @@
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F172A] tracking-tight mt-1 leading-tight">{{ $portfolio->title }}</h1>
         
         @if($portfolio->client_name || $portfolio->project_date)
-            <div class="flex flex-wrap items-center gap-5 mt-4 text-xs sm:text-sm text-[#64748B]">
+            <div class="flex flex-wrap items-center gap-5 mt-4 text-xs sm:text-sm text-[#475569]">
                 @if($portfolio->client_name)
                     <span class="flex items-center gap-1.5 font-medium">
                         <svg class="w-4 h-4 text-[#2B3990]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
@@ -30,7 +30,7 @@
             </div>
         @endif
 
-        <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#64748B] mt-6 flex-wrap font-medium">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#475569] mt-6 flex-wrap font-medium">
             <a href="{{ route('home') }}" class="hover:text-[#2B3990] transition-colors">Beranda</a>
             <svg class="w-3.5 h-3.5 text-[#94A3B8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             <a href="{{ route('portfolio') }}" class="hover:text-[#2B3990] transition-colors">Portofolio</a>
@@ -59,7 +59,7 @@
                 @if($portfolio->description)
                     <div class="prose max-w-none">
                         <h2 class="text-2xl font-bold text-[#0F172A] mb-4">Ringkasan Pekerjaan</h2>
-                        <div class="text-[#475569] leading-relaxed text-base sm:text-lg whitespace-pre-line font-normal">
+                        <div class="text-[#334155] leading-relaxed text-base sm:text-lg whitespace-pre-line font-normal">
                             {{ $portfolio->description }}
                         </div>
                     </div>
@@ -91,14 +91,14 @@
                     <dl class="space-y-4 text-xs sm:text-sm border-t border-[#E2E8F0] pt-4">
                         @if($portfolio->client_name)
                             <div>
-                                <dt class="text-[#64748B] text-xs uppercase tracking-wider mb-0.5 font-medium">Klien / Lembaga</dt>
+                                <dt class="text-[#475569] text-xs uppercase tracking-wider mb-0.5 font-medium">Klien / Lembaga</dt>
                                 <dd class="font-bold text-[#0F172A]">{{ $portfolio->client_name }}</dd>
                             </div>
                         @endif
 
                         @if($portfolio->service)
                             <div>
-                                <dt class="text-[#64748B] text-xs uppercase tracking-wider mb-0.5 font-medium">Kategori Layanan</dt>
+                                <dt class="text-[#475569] text-xs uppercase tracking-wider mb-0.5 font-medium">Kategori Layanan</dt>
                                 <dd>
                                     <a href="{{ route('service.detail', $portfolio->service->slug) }}" class="font-bold text-[#2B3990] hover:underline">
                                         {{ $portfolio->service->name }}
@@ -109,14 +109,14 @@
 
                         @if($portfolio->project_date)
                             <div>
-                                <dt class="text-[#64748B] text-xs uppercase tracking-wider mb-0.5 font-medium">Waktu Pelaksanaan</dt>
+                                <dt class="text-[#475569] text-xs uppercase tracking-wider mb-0.5 font-medium">Waktu Pelaksanaan</dt>
                                 <dd class="font-bold text-[#0F172A]">{{ \Carbon\Carbon::parse($portfolio->project_date)->translatedFormat('F Y') }}</dd>
                             </div>
                         @endif
                     </dl>
 
                     @php
-                        $rawWa = $settings->whatsapp ?? '081222569863';
+                        $rawWa = $settings->whatsapp ?? '081220005260';
                         $waClean = preg_replace('/[^0-9]/', '', $rawWa);
                         if (str_starts_with($waClean, '0')) {
                             $waClean = '62' . substr($waClean, 1);
@@ -125,7 +125,7 @@
                     @endphp
 
                     <div class="mt-8 pt-6 border-t border-[#E2E8F0]">
-                        <p class="text-xs text-[#475569] mb-4 leading-relaxed font-normal">Tertarik dengan spesifikasi pekerjaan serupa untuk institusi Anda? Diskusikan langsung melalui WhatsApp.</p>
+                        <p class="text-xs text-[#334155] mb-4 leading-relaxed font-normal">Tertarik dengan spesifikasi pekerjaan serupa untuk institusi Anda? Diskusikan langsung melalui WhatsApp.</p>
                         <a href="{{ $waPortfolioUrl }}"
                            target="_blank" 
                            rel="noopener noreferrer"
@@ -164,7 +164,7 @@
                     <div class="p-5">
                         <h3 class="font-bold text-[#0F172A] text-sm group-hover:text-[#2B3990] transition-colors leading-snug line-clamp-2">{{ $related->title }}</h3>
                         @if($related->client_name)
-                            <p class="text-xs text-[#64748B] mt-1">{{ $related->client_name }}</p>
+                            <p class="text-xs text-[#334155] mt-1">{{ $related->client_name }}</p>
                         @endif
                     </div>
                 </a>

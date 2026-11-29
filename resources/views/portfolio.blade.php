@@ -10,10 +10,10 @@
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
         <span class="section-kicker">BUKTI HASIL PENGERJAAN</span>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F172A] tracking-tight mt-1">Portfolio Proyek</h1>
-        <p class="text-[#64748B] text-base sm:text-lg max-w-2xl mt-4 leading-relaxed font-normal">
+        <p class="text-[#334155] text-base sm:text-lg max-w-2xl mt-4 leading-relaxed font-normal">
             Dokumentasi hasil pekerjaan nyata yang telah kami selesaikan dan dipercayakan oleh berbagai institusi pendidikan tinggi dan instansi.
         </p>
-        <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#64748B] mt-6 font-medium">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#475569] mt-6 font-medium">
             <a href="{{ route('home') }}" class="hover:text-[#2B3990] transition-colors">Beranda</a>
             <span class="text-slate-300">/</span>
             <span class="text-[#0F172A] font-semibold">Portofolio</span>
@@ -28,12 +28,12 @@
         {{-- Filter Category Pills --}}
         <div class="flex flex-wrap items-center gap-2 mb-12 pb-6 border-b border-[#E2E8F0]">
             <a href="{{ route('portfolio') }}"
-               class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all {{ empty($activeServiceSlug) ? 'bg-[#2B3990] text-white shadow-2xs' : 'bg-[#F8FAFC] text-[#475569] hover:bg-[#EBF3FE] hover:text-[#2B3990] border border-[#E2E8F0]' }}">
+               class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all {{ empty($activeServiceSlug) ? 'bg-[#2B3990] text-white shadow-2xs' : 'bg-[#F8FAFC] text-[#334155] hover:bg-[#EBF3FE] hover:text-[#2B3990] border border-[#E2E8F0]' }}">
                 Semua Bidang
             </a>
             @foreach($services as $srv)
                 <a href="{{ route('portfolio', ['kategori' => $srv->slug]) }}"
-                   class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all {{ $activeServiceSlug === $srv->slug ? 'bg-[#2B3990] text-white shadow-2xs' : 'bg-[#F8FAFC] text-[#475569] hover:bg-[#EBF3FE] hover:text-[#2B3990] border border-[#E2E8F0]' }}">
+                   class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all {{ $activeServiceSlug === $srv->slug ? 'bg-[#2B3990] text-white shadow-2xs' : 'bg-[#F8FAFC] text-[#334155] hover:bg-[#EBF3FE] hover:text-[#2B3990] border border-[#E2E8F0]' }}">
                     {{ $srv->name }}
                 </a>
             @endforeach
@@ -45,7 +45,7 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
                 </div>
                 <h3 class="text-lg font-bold text-[#0F172A] mb-1">Belum Ada Portofolio pada Kategori Ini</h3>
-                <p class="text-[#64748B] text-xs sm:text-sm max-w-sm mx-auto mb-6">Silakan pilih kategori lain untuk melihat dokumentasi pekerjaan kami.</p>
+                <p class="text-[#334155] text-xs sm:text-sm max-w-sm mx-auto mb-6">Silakan pilih kategori lain untuk melihat dokumentasi pekerjaan kami.</p>
                 <a href="{{ route('portfolio') }}" class="btn-outline text-xs py-2 px-5">Lihat Semua Kategori</a>
             </div>
         @else
@@ -66,7 +66,7 @@
                                     <div class="w-12 h-12 rounded-full bg-white shadow-2xs flex items-center justify-center text-[#2B3990] mb-2 group-hover:scale-105 transition-transform">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
                                     </div>
-                                    <span class="text-xs font-semibold text-[#64748B]">{{ $portfolio->service?->name ?? 'Dokumentasi Proyek' }}</span>
+                                    <span class="text-xs font-semibold text-[#475569]">{{ $portfolio->service?->name ?? 'Dokumentasi Proyek' }}</span>
                                 </div>
                             @endif
 
@@ -80,7 +80,7 @@
                         <!-- Card Body -->
                         <div class="p-6">
                             @if($portfolio->client_name)
-                                <div class="text-xs font-semibold text-[#64748B] mb-1.5 flex items-center gap-1.5 uppercase tracking-wider">
+                                <div class="text-xs font-semibold text-[#475569] mb-1.5 flex items-center gap-1.5 uppercase tracking-wider">
                                     <svg class="w-3.5 h-3.5 text-[#2B3990] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                                     <span class="truncate">{{ $portfolio->client_name }}</span>
                                 </div>
@@ -91,7 +91,7 @@
                             </h2>
 
                             @if($portfolio->excerpt)
-                                <p class="text-xs sm:text-sm text-[#475569] mt-2 line-clamp-2 leading-relaxed">
+                                <p class="text-xs sm:text-sm text-[#334155] mt-2 line-clamp-2 leading-relaxed">
                                     {{ $portfolio->excerpt }}
                                 </p>
                             @endif
@@ -121,11 +121,11 @@
     <div class="max-w-4xl mx-auto px-4">
         <span class="section-kicker text-[#2B3990]">KONSULTASI SPESIFIKASI</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">Ingin Mewujudkan Kebutuhan Pengadaan Serupa?</h2>
-        <p class="text-sm sm:text-base text-[#475569] mt-3 max-w-xl mx-auto leading-relaxed">
+        <p class="text-sm sm:text-base text-[#334155] mt-3 max-w-xl mx-auto leading-relaxed">
             Tim kami siap membantu perhitungan estimasi anggaran RAB, pemilihan bahan mutu terbaik, dan sampel fisik untuk instansi Anda.
         </p>
         @php
-            $rawWa = $settings->whatsapp ?? '081222569863';
+            $rawWa = $settings->whatsapp ?? '081220005260';
             $waClean = preg_replace('/[^0-9]/', '', $rawWa);
             if (str_starts_with($waClean, '0')) {
                 $waClean = '62' . substr($waClean, 1);

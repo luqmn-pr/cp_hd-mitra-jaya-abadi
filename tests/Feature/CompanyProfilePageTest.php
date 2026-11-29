@@ -26,6 +26,11 @@ class CompanyProfilePageTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('HD Mitra Jaya Abadi');
+        $response->assertSee('Solusi Terpadu');
+        $response->assertSee('Berbagai Kebutuhan');
+        $response->assertSee('Bervariasi, Berkualitas, Terpercaya, dan Amanah.');
+        $response->assertSee('6281220005260');
+        $response->assertSee('images/logo-icon.svg');
         $response->assertSee('Percetakan');
         $response->assertSee('Konveksi');
     }
@@ -62,6 +67,11 @@ class CompanyProfilePageTest extends TestCase
         $response->assertSee($service->name);
         $response->assertSee('Portofolio '.$service->name);
         $response->assertSee('Contoh Produk Lainnya');
+        $response->assertSee('Temukan Solusi yang Tepat untuk Kebutuhan Anda');
+        $response->assertSee('Konsultasi via WhatsApp');
+        $response->assertSee('Informasi Kontak &amp; Lokasi', false);
+        $response->assertDontSee('Deskripsi Layanan');
+        $response->assertDontSee('Spesifikasi &amp; Pilihan Produk', false);
         $response->assertDontSee('PORTOFOLIO RESMI');
         $response->assertDontSee('Standar Pengerjaan &amp; Administrasi', false);
     }
@@ -109,7 +119,8 @@ class CompanyProfilePageTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('id="kontak"', false);
-        $response->assertSee('Kantor &amp; Workshop', false);
+        $response->assertSee('Informasi &amp; Kontak Perusahaan', false);
+        $response->assertSee('Konsultasi via WhatsApp');
     }
 
     public function test_service_detail_contains_whatsapp_cta(): void
@@ -120,7 +131,7 @@ class CompanyProfilePageTest extends TestCase
         $response = $this->get(route('service.detail', $service->slug));
 
         $response->assertStatus(200);
-        $response->assertSee('wa.me', false);
+        $response->assertSee('https://wa.me/6281220005260', false);
     }
 
     public function test_portfolio_detail_contains_whatsapp_cta(): void
@@ -131,7 +142,33 @@ class CompanyProfilePageTest extends TestCase
         $response = $this->get(route('portfolio.detail', $portfolio->slug));
 
         $response->assertStatus(200);
-        $response->assertSee('wa.me', false);
+        $response->assertSee('https://wa.me/6281220005260', false);
+    }
+
+    public function test_all_pages_use_updated_phone_and_whatsapp_number(): void
+    {
+        $service = Service::first();
+        $portfolio = Portfolio::published()->first();
+
+        $urls = [
+            route('home'),
+            route('about'),
+            route('services'),
+            route('service.detail', $service->slug),
+            route('portfolio'),
+            route('portfolio.detail', $portfolio->slug),
+        ];
+
+        foreach ($urls as $url) {
+            $response = $this->get($url);
+            $response->assertStatus(200);
+            $response->assertSee('081220005260');
+            $response->assertSee('https://wa.me/6281220005260', false);
+            $response->assertDontSee('0812-2256-9863');
+            $response->assertDontSee('081222569863');
+            $response->assertDontSee('081320177118');
+            $response->assertDontSee('0813-2017-7118');
+        }
     }
 
     public function test_filament_admin_login_is_accessible(): void
@@ -145,7 +182,7 @@ class CompanyProfilePageTest extends TestCase
     {
         $layanan = Layanan::where('slug', 'percetakan')->first();
         $this->assertNotNull($layanan);
-        $this->assertSame('Percetakan', $layanan->name);
+        $this->assertSame('Percetakan & Produk Kreatif', $layanan->name);
 
         $service = Service::where('slug', 'percetakan')->first();
         $this->assertNotNull($service);

@@ -6,7 +6,11 @@
     <title>@yield('title', ($settings->company_name ?? 'CV. HD Mitra Jaya Abadi') . ' - Mitra Pengadaan & Solusi Kampus')</title>
     <meta name="description" content="@yield('description', $settings->tagline ?? 'Mitra terpercaya pengadaan percetakan, konveksi, barang & jasa, serta sistem informasi perguruan tinggi di lingkungan LLDIKTI Wilayah IV.')">
 
-    <!-- Favicon -->
+    <!-- Favicon / Browser Bar Icon -->
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-icon.svg') }}">
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}">
+    <link rel="alternate icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-icon.svg') }}">
     @if(!empty($settings?->favicon))
         <link rel="icon" type="image/x-icon" href="{{ Storage::url($settings->favicon) }}">
     @endif
@@ -18,7 +22,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-white text-[#475569] font-sans antialiased selection:bg-[#EBF3FE] selection:text-[#2B3990]">
+<body class="bg-white text-[#334155] font-sans antialiased selection:bg-[#EBF3FE] selection:text-[#2B3990]">
 
     <!-- Header / Navigation (Clean, Airy, Centered Links, Official Company Logo) -->
     <header class="w-full bg-white transition-all duration-200">
@@ -34,7 +38,7 @@
                         <span class="font-bold text-[#0F172A] text-base sm:text-lg tracking-tight leading-none group-hover:text-[#2B3990] transition-colors">
                             HD Mitra Jaya
                         </span>
-                        <span class="text-[11px] font-semibold text-[#64748B] tracking-wider uppercase mt-1">
+                        <span class="text-[11px] font-semibold text-[#475569] tracking-wider uppercase mt-1">
                             {{ $settings?->company_name ?? 'CV. HD MITRA JAYA ABADI' }}
                         </span>
                     </div>
@@ -65,12 +69,12 @@
                 </nav>
 
                 @php
-                    $rawWa = $settings->whatsapp ?? '0812-2256-9863';
+                    $rawWa = $settings->whatsapp ?? '081220005260';
                     $waClean = preg_replace('/[^0-9]/', '', $rawWa);
                     if (str_starts_with($waClean, '0')) {
                         $waClean = '62' . substr($waClean, 1);
                     }
-                    $waDirectUrl = "https://wa.me/{$waClean}?text=" . urlencode("Halo CV. HD Mitra Jaya Abadi, saya ingin berkonsultasi terkait kebutuhan pengadaan kampus.");
+                    $waDirectUrl = "https://wa.me/{$waClean}?text=" . urlencode("Halo CV. HD Mitra Jaya Abadi, saya ingin berkonsultasi terkait kebutuhan pengadaan.");
                 @endphp
 
                 <!-- Right: Header Actions (CTA - Royal Navy Pill Button) -->
@@ -148,7 +152,7 @@
     </main>
 
     <!-- Clean Modern 4-Column Footer (FigCraft Style) -->
-    <footer class="bg-white text-[#475569] border-t border-[#E2E8F0]">
+    <footer class="bg-white text-[#334155] border-t border-[#E2E8F0]">
         <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12 pt-14 pb-10">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
                 
@@ -159,16 +163,16 @@
                              alt="Logo {{ $settings?->company_name ?? 'CV. HD Mitra Jaya Abadi' }}" 
                              class="w-9 h-9 shrink-0">
                         <span class="font-bold text-[#0F172A] text-lg tracking-tight">
-                            HD Mitra Jaya
+                            {{ $settings?->company_name ?? 'CV. HD MITRA JAYA ABADI' }}
                         </span>
                     </div>
 
-                    <span class="block text-xs font-semibold text-[#64748B] mb-2 uppercase tracking-wider">
-                        {{ $settings?->company_name ?? 'CV. HD MITRA JAYA ABADI' }}
-                    </span>
+                    <p class="text-[#334155] text-sm leading-relaxed max-w-md">
+                        {{ $settings?->footer_description ?? 'Mitra profesional penyedia barang, jasa, dan solusi digital terintegrasi dalam bidang percetakan, konveksi, pengadaan, serta pengembangan sistem informasi untuk mendukung kebutuhan perguruan tinggi dan berbagai institusi.' }}
+                    </p>
 
-                    <p class="text-[#64748B] text-sm leading-relaxed max-w-md">
-                        {{ $settings?->footer_description ?? 'Mitra terpercaya pengadaan percetakan, konveksi seragam, barang & jasa, serta sistem informasi perguruan tinggi dan instansi di lingkungan LLDIKTI Wilayah IV.' }}
+                    <p class="mt-3 text-sm font-bold text-[#2B3990]">
+                        Satu Mitra, Beragam Solusi.
                     </p>
 
                     @if(!empty($settings?->social_links))
@@ -182,7 +186,7 @@
                                        target="_blank" 
                                        rel="noopener noreferrer" 
                                        aria-label="{{ $social['platform'] ?? 'Social' }}"
-                                       class="w-9 h-9 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2B3990] hover:bg-[#EBF3FE] text-[#64748B] hover:text-[#2B3990] flex items-center justify-center transition-colors">
+                                       class="w-9 h-9 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2B3990] hover:bg-[#EBF3FE] text-[#475569] hover:text-[#2B3990] flex items-center justify-center transition-colors">
                                         @if(str_contains($platform, 'insta'))
                                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                                         @elseif(str_contains($platform, 'face'))
@@ -199,77 +203,67 @@
                     @endif
                 </div>
 
-                <!-- Col 2: Layanan Institusi (3 cols) -->
+                <!-- Col 2: LAYANAN KAMI (3 cols) -->
                 <div class="lg:col-span-3">
-                    <h3 class="text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-4">Layanan Institusi</h3>
-                    <ul class="space-y-2.5 text-sm text-[#64748B]">
+                    <h3 class="text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-4">LAYANAN KAMI</h3>
+                    <ul class="space-y-2.5 text-sm text-[#475569]">
                         <li>
-                            <a href="{{ route('service.detail', 'percetakan') }}" class="hover:text-[#2B3990] transition-colors">
-                                Percetakan & Map Ijazah
+                            <a href="{{ route('service.detail', 'sistem-informasi') }}" class="hover:text-[#2B3990] transition-colors">
+                                Sistem Informasi &amp; Solusi Digital
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('service.detail', 'konveksi') }}" class="hover:text-[#2B3990] transition-colors">
-                                Paket Toga & Konveksi
+                                Konveksi &amp; Busana Akademik
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('service.detail', 'percetakan') }}" class="hover:text-[#2B3990] transition-colors">
+                                Percetakan &amp; Produk Kreatif
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('service.detail', 'pengadaan-barang-jasa-lainnya') }}" class="hover:text-[#2B3990] transition-colors">
-                                Pengadaan Barang/Jasa Lainnya
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('service.detail', 'sistem-informasi') }}" class="hover:text-[#2B3990] transition-colors">
-                                Sistem Informasi SIAKAD
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('services') }}" class="hover:text-[#2B3990] transition-colors">
-                                Buku Wisuda & Sertifikat
+                                Pengadaan Barang &amp; Jasa
                             </a>
                         </li>
                     </ul>
                 </div>
 
-                <!-- Col 3: Navigasi Halaman (2 cols) -->
+                <!-- Col 3: TAUTAN CEPAT (2 cols) -->
                 <div class="lg:col-span-2">
-                    <h3 class="text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-4">Navigasi Halaman</h3>
-                    <ul class="space-y-2.5 text-sm text-[#64748B]">
+                    <h3 class="text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-4">TAUTAN CEPAT</h3>
+                    <ul class="space-y-2.5 text-sm text-[#475569]">
                         <li><a href="{{ route('home') }}#beranda" class="hover:text-[#2B3990] transition-colors">Beranda</a></li>
                         <li><a href="{{ route('home') }}#tentang-kami" class="hover:text-[#2B3990] transition-colors">Profil Perusahaan</a></li>
                         <li><a href="{{ route('home') }}#layanan" class="hover:text-[#2B3990] transition-colors">Layanan Kami</a></li>
                         <li><a href="{{ route('home') }}#portofolio" class="hover:text-[#2B3990] transition-colors">Portofolio Perusahaan</a></li>
-                        <li><a href="{{ route('home') }}#kontak" class="hover:text-[#2B3990] transition-colors">Kontak &amp; Lokasi</a></li>
+                        <li><a href="{{ route('home') }}#mitra" class="hover:text-[#2B3990] transition-colors">Klien &amp; Mitra</a></li>
+                        <li><a href="{{ route('home') }}#kontak" class="hover:text-[#2B3990] transition-colors">Hubungi Kami</a></li>
                     </ul>
                 </div>
 
-                <!-- Col 4: Kantor & Workshop (3 cols) -->
+                <!-- Col 4: KONTAK PERUSAHAAN (3 cols) -->
                 <div class="lg:col-span-3">
-                    <h3 class="text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-4">Kantor &amp; Workshop</h3>
-                    <div class="space-y-2.5 text-xs sm:text-sm text-[#64748B]">
+                    <h3 class="text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-4">KONTAK PERUSAHAAN</h3>
+                    <div class="space-y-3 text-xs sm:text-sm text-[#475569]">
                         <div>
                             <span class="block text-xs font-semibold text-[#0F172A]">Alamat Kantor</span>
-                            <p class="leading-relaxed text-xs mt-0.5">
-                                {{ $settings->address ?? 'Jl. Kadipaten 1 No. 1B, Antapani, Bandung' }}
+                            <p class="leading-relaxed text-xs mt-0.5 text-[#334155]">
+                                {{ $settings->address ?? 'Jl. Kadipaten I No. 1B, Antapani Kidul, Kec. Antapani, Kota Bandung, Jawa Barat 40291' }}
                             </p>
                         </div>
                         <div>
-                            <span class="block text-xs font-semibold text-[#0F172A]">NIB Legalitas</span>
-                            <span class="text-xs font-mono font-medium text-slate-800">{{ $settings->nib ?? '2008210031124' }}</span>
-                        </div>
-                        <div>
-                            <span class="block text-xs font-semibold text-[#0F172A]">Pimpinan</span>
-                            <span class="text-xs">{{ $settings->director_name ?? 'Devi Indriyani' }} ({{ $settings->director_title ?? 'Direktur' }})</span>
-                        </div>
-                        <div>
-                            <span class="block text-xs font-semibold text-[#0F172A]">Email Resmi</span>
-                            <a href="mailto:{{ $settings->email ?? 'hdmjabadi@gmail.com' }}" class="text-xs hover:text-[#2B3990] transition-colors break-all">
+                            <span class="block text-xs font-semibold text-[#0F172A]">Email Perusahaan</span>
+                            <a href="mailto:{{ $settings->email ?? 'hdmjabadi@gmail.com' }}" class="text-xs text-[#2B3990] hover:underline font-medium transition-colors break-all mt-0.5 block">
                                 {{ $settings->email ?? 'hdmjabadi@gmail.com' }}
                             </a>
                         </div>
                         <div>
-                            <span class="block text-xs font-semibold text-[#0F172A]">Telepon Kantor</span>
-                            <span class="text-xs font-medium text-slate-800">{{ $settings->phone ?? '0812-2256-9863' }}</span>
+                            <span class="block text-xs font-semibold text-[#0F172A]">Kontak Layanan Pelanggan</span>
+                            <a href="{{ $waDirectUrl }}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-800 hover:text-[#2B3990] transition-colors mt-0.5 inline-block">
+                                {{ $settings->whatsapp ?? '081220005260' }}
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -277,9 +271,9 @@
             </div>
 
             <!-- Bottom Legal Bar -->
-            <div class="mt-12 pt-8 border-t border-[#F1F5F9] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#94A3B8]">
+            <div class="mt-12 pt-8 border-t border-[#F1F5F9] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
                 <p>&copy; {{ date('Y') }} {{ $settings?->company_name ?? 'CV. HD Mitra Jaya Abadi' }}. Hak Cipta Dilindungi Undang-Undang.</p>
-                <p class="text-right">Solusi Pengadaan Kampus & Sistem Informasi</p>
+                <p class="text-right font-medium text-[#2B3990]">Satu Mitra, Beragam Solusi.</p>
             </div>
         </div>
     </footer>

@@ -10,9 +10,9 @@
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
         <span class="section-kicker">BIDANG LAYANAN</span>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F172A] tracking-tight mt-1">{{ $service->name }}</h1>
-        <p class="text-[#64748B] text-base sm:text-lg max-w-2xl mt-4 leading-relaxed font-normal">{{ $service->short_description }}</p>
+        <p class="text-[#334155] text-base sm:text-lg max-w-2xl mt-4 leading-relaxed font-normal">{{ $service->short_description }}</p>
         
-        <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#64748B] mt-6 flex-wrap font-medium">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#475569] mt-6 flex-wrap font-medium">
             <a href="{{ route('home') }}" class="hover:text-[#2B3990] transition-colors">Beranda</a>
             <span class="text-slate-300">/</span>
             <a href="{{ route('services') }}" class="hover:text-[#2B3990] transition-colors">Layanan</a>
@@ -36,38 +36,10 @@
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
         <div class="grid lg:grid-cols-12 gap-12 lg:gap-14">
             
-            {{-- Main Content (8 cols) --}}
+            {{-- Main Content: Portofolio (8 cols) --}}
             <div class="lg:col-span-8">
-                <div class="prose max-w-none">
-                    <h2 class="text-2xl font-bold text-[#0F172A] mb-4">Deskripsi Layanan</h2>
-                    <div class="text-[#475569] leading-relaxed text-base sm:text-lg whitespace-pre-line font-normal">
-                        {{ $service->description }}
-                    </div>
-                </div>
-
-                @if($service->features->isNotEmpty())
-                    <div class="mt-12 pt-10 border-t border-[#E2E8F0]">
-                        <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A] mb-6">Spesifikasi &amp; Pilihan Produk</h2>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            @foreach($service->features as $feature)
-                                <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 flex items-start gap-3.5">
-                                    <div class="w-6 h-6 bg-[#2B3990] text-white rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
-                                        ✓
-                                    </div>
-                                    <div>
-                                        <div class="font-bold text-[#0F172A] text-sm">{{ $feature->title }}</div>
-                                        @if($feature->description)
-                                            <div class="text-xs text-[#64748B] mt-1 leading-relaxed">{{ $feature->description }}</div>
-                                        @endif
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-
                 {{-- Portofolio Bidang Layanan Ini --}}
-                <div class="mt-12 pt-10 border-t border-[#E2E8F0]">
+                <div>
                     <div class="flex items-center justify-between mb-6">
                         <div>
                             <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A]">Portofolio {{ $service->name }}</h2>
@@ -107,7 +79,7 @@
                                                 </a>
                                             </h3>
                                             @if($item->excerpt)
-                                                <p class="text-xs text-[#64748B] mt-2 line-clamp-2 leading-relaxed font-normal">
+                                                <p class="text-xs text-[#334155] mt-2 line-clamp-2 leading-relaxed font-normal">
                                                     {{ $item->excerpt }}
                                                 </p>
                                             @endif
@@ -121,7 +93,7 @@
                                                 <span>→</span>
                                             </a>
                                             @if($item->project_date)
-                                                <span class="text-[11px] text-[#64748B] font-medium">
+                                                <span class="text-[11px] text-[#475569] font-medium">
                                                     {{ \Carbon\Carbon::parse($item->project_date)->translatedFormat('M Y') }}
                                                 </span>
                                             @endif
@@ -131,7 +103,7 @@
                             @endforeach
                         </div>
                     @else
-                        <div class="bg-[#F8FAFC] p-6 rounded-2xl border border-[#E2E8F0] text-center text-xs sm:text-sm text-[#64748B]">
+                        <div class="bg-[#F8FAFC] p-6 rounded-2xl border border-[#E2E8F0] text-center text-xs sm:text-sm text-[#475569]">
                             Portofolio pengerjaan {{ $service->name }} sedang diperbarui. Hubungi kami untuk katalog fisik dan sampel.
                         </div>
                     @endif
@@ -142,13 +114,13 @@
             <div class="lg:col-span-4">
                 <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-3xl p-6 sm:p-7 sticky top-28 shadow-2xs">
                     <span class="section-kicker mb-2">KONSULTASI SPESIFIKASI</span>
-                    <h3 class="font-bold text-[#0F172A] text-xl mb-3">Butuh Penawaran Harga?</h3>
-                    <p class="text-[#64748B] text-xs sm:text-sm leading-relaxed mb-6 font-normal">
-                        Dapatkan estimasi biaya resmi, sampel katalog bahan, atau konsultasi kebutuhan untuk institusi Anda langsung via WhatsApp.
+                    <h3 class="font-bold text-[#0F172A] text-xl leading-snug mb-3">Temukan Solusi yang Tepat untuk Kebutuhan Anda</h3>
+                    <p class="text-[#334155] text-xs sm:text-sm leading-relaxed mb-6 font-normal">
+                        Konsultasikan kebutuhan produk dan layanan Anda bersama tim kami. Dapatkan informasi spesifikasi, katalog produk, serta penawaran harga yang sesuai dengan kebutuhan dan anggaran institusi Anda.
                     </p>
 
                     @php
-                        $rawWa = $settings->whatsapp ?? '081222569863';
+                        $rawWa = $settings->whatsapp ?? '081220005260';
                         $waClean = preg_replace('/[^0-9]/', '', $rawWa);
                         if (str_starts_with($waClean, '0')) {
                             $waClean = '62' . substr($waClean, 1);
@@ -161,18 +133,18 @@
                        rel="noopener noreferrer"
                        class="btn-primary w-full justify-center text-sm py-3.5 shadow-sm inline-flex items-center gap-2 mb-3">
                         <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        <span>Konsultasi &amp; Penawaran WhatsApp</span>
+                        <span>Konsultasi via WhatsApp</span>
                     </a>
 
                     <a href="{{ route('home') }}#kontak" class="btn-outline w-full justify-center text-xs py-2.5">
-                        <span>Lihat Lokasi &amp; Kontak Kantor</span>
+                        <span>Informasi Kontak &amp; Lokasi</span>
                     </a>
 
                     <div class="mt-6 pt-6 border-t border-[#E2E8F0]">
                         <h4 class="font-bold text-[#0F172A] text-xs uppercase tracking-wider mb-3">Layanan Lainnya</h4>
                         <div class="space-y-2">
                             @foreach(\App\Models\Service::where('is_active', true)->where('slug', '!=', $service->slug)->orderBy('sort_order')->get() as $other)
-                                <a href="{{ route('service.detail', $other->slug) }}" class="flex items-center justify-between text-xs sm:text-sm text-[#475569] hover:text-[#2B3990] py-1 transition-colors">
+                                <a href="{{ route('service.detail', $other->slug) }}" class="flex items-center justify-between text-xs sm:text-sm text-[#334155] hover:text-[#2B3990] py-1 transition-colors">
                                     <span>{{ $other->name }}</span>
                                     <span>→</span>
                                 </a>
@@ -194,13 +166,13 @@
             <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
                 Contoh Produk Lainnya
             </h2>
-            <p class="text-xs sm:text-sm text-[#64748B] mt-1.5 font-normal">
+            <p class="text-xs sm:text-sm text-[#334155] mt-1.5 font-normal">
                 Pilihan produk {{ strtolower($service->name) }} lainnya yang dapat Anda pesan untuk kebutuhan kampus dan institusi.
             </p>
         </div>
 
         @php
-            $rawWa = $settings->whatsapp ?? '081222569863';
+            $rawWa = $settings->whatsapp ?? '081220005260';
             $waClean = preg_replace('/[^0-9]/', '', $rawWa);
             if (str_starts_with($waClean, '0')) {
                 $waClean = '62' . substr($waClean, 1);
