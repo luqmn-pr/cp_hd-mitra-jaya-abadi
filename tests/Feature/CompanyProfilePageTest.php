@@ -66,7 +66,7 @@ class CompanyProfilePageTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee($service->name);
         $response->assertSee('Portofolio '.$service->name);
-        $response->assertSee('Contoh Produk Lainnya');
+        $response->assertDontSee('Contoh Produk Lainnya');
         $response->assertSee('Temukan Solusi yang Tepat untuk Kebutuhan Anda');
         $response->assertSee('Konsultasi via WhatsApp');
         $response->assertSee('Informasi Kontak &amp; Lokasi', false);
