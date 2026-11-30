@@ -16,7 +16,8 @@ class SiteSettingsTable
                 ImageColumn::make('logo')
                     ->label('Logo')
                     ->disk('public')
-                    ->rounded('md'),
+                    ->rounded('md')
+                    ->alignCenter(),
 
                 TextColumn::make('company_name')
                     ->label('Nama Perusahaan')
@@ -26,16 +27,20 @@ class SiteSettingsTable
                     ->label('Email'),
 
                 TextColumn::make('whatsapp')
-                    ->label('WhatsApp'),
+                    ->label('WhatsApp')
+                    ->alignCenter(),
 
                 TextColumn::make('phone')
-                    ->label('Telepon'),
+                    ->label('Telepon')
+                    ->alignCenter(),
 
                 TextColumn::make('updated_at')
                     ->label('Terakhir Diperbarui')
-                    ->dateTime('d M Y H:i'),
+                    ->dateTime('d M Y H:i')
+                    ->alignCenter(),
             ])
             ->recordActionsColumnLabel('Aksi')
+            ->recordActionsAlignment('fi-align-center')
             ->recordActions([
                 EditAction::make()->label('Ubah Kontak'),
             ]);

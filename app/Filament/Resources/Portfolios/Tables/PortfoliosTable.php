@@ -20,7 +20,8 @@ class PortfoliosTable
                 ImageColumn::make('cover_image')
                     ->label('Sampul')
                     ->disk('public')
-                    ->rounded('lg'),
+                    ->rounded('lg')
+                    ->alignCenter(),
 
                 TextColumn::make('title')
                     ->label('Judul Proyek')
@@ -42,43 +43,34 @@ class PortfoliosTable
                     ->tooltip(fn ($record): ?string => $record->client_name)
                     ->color('gray'),
 
-                TextColumn::make('status')
+                IconColumn::make('status')
                     ->label('Status')
-                    ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        'published' => 'success',
-                        'draft' => 'warning',
-                        'archived' => 'danger',
-                        default => 'gray',
-                    }),
-
-                IconColumn::make('is_featured')
-                    ->label('Beranda')
                     ->boolean()
+                    ->getStateUsing(fn ($record): bool => $record->status === 'published')
+                    ->tooltip(fn ($record): string => $record->status === 'published' ? 'Aktif' : 'Non Aktif')
+                    ->alignCenter()
                     ->sortable(),
 
                 TextColumn::make('project_date')
                     ->label('Waktu Proyek')
                     ->date('M Y')
-                    ->sortable(),
-
-                TextColumn::make('sort_order')
-                    ->label('Urutan')
+                    ->alignCenter()
                     ->sortable(),
             ])
-            ->defaultSort('sort_order', 'asc')
+            ->defaultSort('project_date', 'desc')
             ->filters([
                 SelectFilter::make('service')
                     ->relationship('service', 'name')
                     ->label('Filter Layanan'),
                 SelectFilter::make('status')
+                    ->label('Status')
                     ->options([
-                        'published' => 'Published',
-                        'draft' => 'Draft',
-                        'archived' => 'Archived',
+                        'published' => 'Aktif',
+                        'draft' => 'Non Aktif',
                     ]),
             ])
             ->recordActionsColumnLabel('Aksi')
+            ->recordActionsAlignment('fi-align-center')
             ->recordActions([
                 EditAction::make(),
             ])

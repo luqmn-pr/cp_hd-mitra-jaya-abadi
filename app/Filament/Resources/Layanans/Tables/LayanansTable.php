@@ -5,7 +5,6 @@ namespace App\Filament\Resources\Layanans\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -20,7 +19,8 @@ class LayanansTable
                     ->label('Thumbnail')
                     ->disk('public')
                     ->getStateUsing(fn ($record): ?string => $record->thumbnail ?: null)
-                    ->circular(),
+                    ->circular()
+                    ->alignCenter(),
 
                 TextColumn::make('name')
                     ->label('Nama Layanan')
@@ -37,36 +37,31 @@ class LayanansTable
                     ->counts('portfolios')
                     ->label('Portofolio')
                     ->badge()
-                    ->color('success'),
+                    ->color('success')
+                    ->alignCenter(),
 
                 TextColumn::make('features_count')
                     ->counts('features')
                     ->label('Cakupan')
                     ->badge()
+                    ->alignCenter()
                     ->toggleable(isToggledHiddenByDefault: true),
-
-                IconColumn::make('is_active')
-                    ->label('Aktif')
-                    ->boolean()
-                    ->sortable(),
-
-                IconColumn::make('is_featured')
-                    ->label('Unggulan')
-                    ->boolean()
-                    ->sortable(),
 
                 TextColumn::make('sort_order')
                     ->label('Urutan')
-                    ->sortable(),
+                    ->sortable()
+                    ->alignCenter(),
 
                 TextColumn::make('updated_at')
                     ->label('Diperbarui')
                     ->dateTime('d M Y H:i')
                     ->sortable()
+                    ->alignCenter()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('sort_order', 'asc')
             ->recordActionsColumnLabel('Aksi')
+            ->recordActionsAlignment('fi-align-center')
             ->recordActions([
                 EditAction::make(),
             ])

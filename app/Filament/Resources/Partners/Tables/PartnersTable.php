@@ -19,7 +19,8 @@ class PartnersTable
                 ImageColumn::make('logo')
                     ->label('Logo')
                     ->disk('public')
-                    ->rounded('md'),
+                    ->rounded('md')
+                    ->alignCenter(),
 
                 TextColumn::make('name')
                     ->label('Nama Mitra / Klien')
@@ -35,14 +36,12 @@ class PartnersTable
                 IconColumn::make('is_active')
                     ->label('Aktif')
                     ->boolean()
-                    ->sortable(),
-
-                TextColumn::make('sort_order')
-                    ->label('Urutan')
+                    ->alignCenter()
                     ->sortable(),
             ])
             ->defaultSort('sort_order', 'asc')
             ->recordActionsColumnLabel('Aksi')
+            ->recordActionsAlignment('fi-align-center')
             ->recordActions([
                 EditAction::make(),
             ])

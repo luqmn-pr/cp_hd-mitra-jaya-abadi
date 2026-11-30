@@ -5,7 +5,6 @@ namespace App\Filament\Resources\HomepageSections\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -18,6 +17,7 @@ class HomepageSectionsTable
                 TextColumn::make('section_key')
                     ->label('Bagian Halaman')
                     ->badge()
+                    ->alignCenter()
                     ->formatStateUsing(fn (string $state): string => match ($state) {
                         'hero' => 'Hero Beranda',
                         'about_intro' => 'Tentang Kami',
@@ -38,23 +38,16 @@ class HomepageSectionsTable
 
                 TextColumn::make('subtitle')
                     ->label('Subtitle / Tag')
-                    ->color('gray'),
+                    ->color('gray')
+                    ->limit(30),
 
                 TextColumn::make('button_label')
                     ->label('Tombol')
                     ->placeholder('-'),
-
-                IconColumn::make('is_active')
-                    ->label('Aktif')
-                    ->boolean()
-                    ->sortable(),
-
-                TextColumn::make('sort_order')
-                    ->label('Urutan')
-                    ->sortable(),
             ])
             ->defaultSort('sort_order', 'asc')
             ->recordActionsColumnLabel('Aksi')
+            ->recordActionsAlignment('fi-align-center')
             ->recordActions([
                 EditAction::make(),
             ])

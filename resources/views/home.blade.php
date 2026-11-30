@@ -18,7 +18,6 @@
      1. HERO SECTION (#beranda)
      (Balanced 50:50 Symmetry, Harmonious Proportions & Controlled Whitespace)
      ========================================== --}}
-@if($heroSection?->is_active ?? true)
 <section id="beranda" class="relative bg-white pt-6 sm:pt-8 lg:pt-10 pb-8 sm:pb-10 lg:pb-12">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
@@ -118,13 +117,11 @@
         </div>
     </div>
 </section>
-@endif
 
 {{-- ==========================================
      2. TENTANG KAMI SECTION (#tentang-kami)
      (Flush Bounding Box, Matched Grid Gaps & Symmetric Cadence)
      ========================================== --}}
-@if($aboutSection?->is_active ?? true)
 <section id="tentang-kami" class="pt-4 sm:pt-6 lg:pt-8 pb-14 lg:pb-16 bg-white">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
         
@@ -238,13 +235,11 @@
 
     </div>
 </section>
-@endif
 
 {{-- ==========================================
      3. LAYANAN KAMI (#layanan)
      (4 Columns Visual Grid - Driven by Admin Layanan)
      ========================================== --}}
-@if($servicesSection?->is_active ?? true)
 <section id="layanan" class="py-12 sm:py-14 lg:py-16 bg-[#F8FAFC] border-b border-[#E2E8F0]">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
 
@@ -293,13 +288,11 @@
 
     </div>
 </section>
-@endif
 
 {{-- ==========================================
      4. PORTOFOLIO PROYEK (#portofolio)
      (Integrated Single-Page Filterable Gallery)
      ========================================== --}}
-@if($portfolioSection?->is_active ?? true)
 <section id="portofolio" class="py-16 lg:py-20 bg-white border-b border-[#E2E8F0]">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
 
@@ -427,12 +420,11 @@
 
     </div>
 </section>
-@endif
 
 {{-- ==========================================
      5. MITRA & REKANAN KAMPUS (#mitra)
      ========================================== --}}
-@if(($partnersSection?->is_active ?? true) && $partners->isNotEmpty())
+@if($partners->isNotEmpty())
 <section id="mitra" class="py-12 sm:py-14 bg-white border-b border-[#E2E8F0]">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
         
@@ -469,7 +461,6 @@
 {{-- ==========================================
      6. HUBUNGI KAMI (#kontak)
      ========================================== --}}
-@if($ctaSection?->is_active ?? true)
 <section id="kontak" class="py-14 sm:py-16 lg:py-20 bg-[#F8FAFC] border-b border-[#E2E8F0]">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
 
@@ -623,7 +614,6 @@
 
     </div>
 </section>
-@endif
 
 {{-- ==========================================
      Vanilla JS: 6-Item Carousel & Dynamic Category Filtering

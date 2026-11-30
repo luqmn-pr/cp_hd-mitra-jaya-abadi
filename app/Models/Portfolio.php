@@ -33,6 +33,15 @@ class Portfolio extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::saving(function (self $portfolio): void {
+            if ($portfolio->status === 'published' && $portfolio->published_at === null) {
+                $portfolio->published_at = now();
+            }
+        });
+    }
+
     public function service(): BelongsTo
     {
         return $this->belongsTo(Service::class);

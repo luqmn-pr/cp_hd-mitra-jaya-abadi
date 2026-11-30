@@ -256,7 +256,39 @@ class CompanyProfilePageTest extends TestCase
             $response = $this->actingAs($user)->get($route);
             $response->assertStatus(200);
             $response->assertSee('Aksi');
+            $response->assertSee('text-align: center !important;', false);
+            $response->assertSee('fi-align-center', false);
         }
+
+        $sectionsIndex = $this->actingAs($user)->get('/admin/homepage-sections');
+        $sectionsIndex->assertDontSee('>Aktif<', false);
+        $sectionsIndex->assertDontSee('>Urutan<', false);
+
+        $layananIndex = $this->actingAs($user)->get('/admin/layanan');
+        $layananIndex->assertDontSee('>Aktif<', false);
+        $layananIndex->assertDontSee('>Unggulan<', false);
+
+        $section = HomepageSection::firstOrFail();
+        $sectionEdit = $this->actingAs($user)->get("/admin/homepage-sections/{$section->id}/edit");
+        $sectionEdit->assertStatus(200);
+        $sectionEdit->assertDontSee('Tampilkan Section');
+        $sectionEdit->assertDontSee('Urutan Tampil');
+
+        $portfoliosIndex = $this->actingAs($user)->get('/admin/portfolios');
+        $portfoliosIndex->assertSee('Status');
+        $portfoliosIndex->assertDontSee('>Beranda<', false);
+        $portfoliosIndex->assertDontSee('>Urutan<', false);
+
+        $partnersIndex = $this->actingAs($user)->get('/admin/partners');
+        $partnersIndex->assertDontSee('>Urutan<', false);
+
+        $portfolio = Portfolio::firstOrFail();
+        $portfolioEdit = $this->actingAs($user)->get("/admin/portfolios/{$portfolio->id}/edit");
+        $portfolioEdit->assertStatus(200);
+        $portfolioEdit->assertSee('Aktif');
+        $portfolioEdit->assertSee('Non Aktif');
+        $portfolioEdit->assertDontSee('Tampilkan di Beranda');
+        $portfolioEdit->assertDontSee('Urutan Tampil');
     }
 
     public function test_all_filament_resource_edit_pages_are_accessible_with_full_grid(): void

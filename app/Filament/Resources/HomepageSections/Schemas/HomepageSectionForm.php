@@ -6,7 +6,6 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -56,7 +55,7 @@ class HomepageSectionForm
                             ->helperText('Pada bagian Tentang Kami, pisahkan paragraf menggunakan baris kosong (Enter 2x).'),
                     ]),
 
-                Section::make('Tombol CTA, Media & Status')
+                Section::make('Tombol CTA & Media')
                     ->columnSpan(['default' => 1, 'lg' => 1])
                     ->schema([
                         TextInput::make('button_label')
@@ -74,15 +73,6 @@ class HomepageSectionForm
                             ->visibility('public')
                             ->directory('homepage/sections')
                             ->helperText('Pada Hero, menggantikan gambar triptych default bila diunggah.'),
-
-                        TextInput::make('sort_order')
-                            ->label('Urutan Tampil')
-                            ->numeric()
-                            ->default(0),
-
-                        Toggle::make('is_active')
-                            ->label('Tampilkan Section')
-                            ->default(true),
                     ]),
             ]);
     }

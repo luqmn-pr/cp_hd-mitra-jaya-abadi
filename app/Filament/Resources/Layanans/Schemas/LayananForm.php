@@ -56,10 +56,6 @@ class LayananForm
                             ->default(true)
                             ->helperText('Jika nonaktif, tidak akan tampil di publik.'),
 
-                        Toggle::make('is_featured')
-                            ->label('Layanan Unggulan')
-                            ->default(true),
-
                         TextInput::make('sort_order')
                             ->label('Urutan Tampil')
                             ->numeric()

@@ -10,7 +10,6 @@ use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -101,16 +100,12 @@ class PortfolioForm
                         Select::make('status')
                             ->label('Status')
                             ->options([
-                                'draft' => 'Draft',
-                                'published' => 'Dipublikasikan',
-                                'archived' => 'Diarsipkan',
+                                'published' => 'Aktif',
+                                'draft' => 'Non Aktif',
                             ])
                             ->default('published')
-                            ->required(),
-
-                        Toggle::make('is_featured')
-                            ->label('Tampilkan di Beranda')
-                            ->default(false),
+                            ->required()
+                            ->helperText('Jika Aktif, portofolio tampil di Beranda, halaman Portofolio, dan Detail Layanan.'),
 
                         DatePicker::make('project_date')
                             ->label('Tanggal / Waktu Proyek')
@@ -119,11 +114,6 @@ class PortfolioForm
                         DateTimePicker::make('published_at')
                             ->label('Waktu Publikasi')
                             ->default(now()),
-
-                        TextInput::make('sort_order')
-                            ->label('Urutan Tampil')
-                            ->numeric()
-                            ->default(0),
 
                         TextInput::make('meta_title')
                             ->label('Meta Title (SEO)'),

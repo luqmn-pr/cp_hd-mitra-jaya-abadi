@@ -22,6 +22,7 @@ class PageController extends Controller
         $services = Service::where('is_active', true)->with('features')->orderBy('sort_order')->get();
         $allPortfolios = Portfolio::published()
             ->with(['service', 'images'])
+            ->orderByDesc('project_date')
             ->orderBy('sort_order')
             ->get();
         $featuredPortfolios = $allPortfolios->where('is_featured', true)->take(6);
@@ -62,6 +63,7 @@ class PageController extends Controller
         $portfolios = Portfolio::published()
             ->where('service_id', $service->id)
             ->with(['service', 'images'])
+            ->orderByDesc('project_date')
             ->orderBy('sort_order')
             ->get();
 
@@ -94,6 +96,7 @@ class PageController extends Controller
 
         $query = Portfolio::published()
             ->with(['service', 'images'])
+            ->orderByDesc('project_date')
             ->orderBy('sort_order');
 
         $activeServiceSlug = $request->query('kategori');

@@ -46,11 +46,6 @@ class PartnerForm
                             ->visibility('public')
                             ->directory('partners'),
 
-                        TextInput::make('sort_order')
-                            ->label('Urutan Tampil')
-                            ->numeric()
-                            ->default(0),
-
                         Toggle::make('is_active')
                             ->label('Status Aktif')
                             ->default(true),
