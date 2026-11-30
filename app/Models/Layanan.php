@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Layanan extends Model
 {
@@ -40,6 +41,24 @@ class Layanan extends Model
     public function portfolios(): HasMany
     {
         return $this->hasMany(Portfolio::class, 'service_id');
+    }
+
+    /**
+     * Get the public URL for the service card thumbnail with built-in fallback.
+     */
+    public function getCardThumbnailUrl(): string
+    {
+        if (! empty($this->thumbnail)) {
+            return Storage::url($this->thumbnail);
+        }
+
+        return asset(match ($this->slug) {
+            'sistem-informasi' => 'images/system-siakad.jpg',
+            'konveksi' => 'images/product-2-toga.jpg',
+            'percetakan' => 'images/product-3-map.jpg',
+            'pengadaan-barang-jasa-lainnya' => 'images/product-1-trophy.jpg',
+            default => 'images/product-1-trophy.jpg',
+        });
     }
 
     /**

@@ -67,8 +67,21 @@ class PageController extends Controller
 
         $otherProducts = $service->getOtherProductExamples();
         $relatedPortfolios = $portfolios;
+        $serviceCta = HomepageSection::where('section_key', 'service_cta')->first();
+        $otherServices = Service::where('is_active', true)
+            ->where('slug', '!=', $service->slug)
+            ->orderBy('sort_order')
+            ->get();
 
-        return view('service-detail', compact('settings', 'service', 'portfolios', 'otherProducts', 'relatedPortfolios'));
+        return view('service-detail', compact(
+            'settings',
+            'service',
+            'portfolios',
+            'otherProducts',
+            'relatedPortfolios',
+            'serviceCta',
+            'otherServices',
+        ));
     }
 
     /**

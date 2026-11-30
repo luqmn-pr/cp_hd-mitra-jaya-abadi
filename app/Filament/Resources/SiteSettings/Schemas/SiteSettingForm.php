@@ -61,17 +61,19 @@ class SiteSettingForm
 
                                 TextInput::make('whatsapp')
                                     ->label('Nomor WhatsApp')
-                                    ->placeholder('+62 812-xxxx-xxxx'),
+                                    ->placeholder('081220005260')
+                                    ->helperText('Otomatis dipakai pada seluruh tombol CTA WhatsApp di header, beranda, layanan, dan portofolio.'),
                             ]),
 
                             Grid::make(2)->schema([
                                 TextInput::make('phone')
                                     ->label('Nomor Telepon Kantor')
-                                    ->placeholder('+62 22 xxxxxxx'),
+                                    ->placeholder('081220005260'),
 
                                 TextInput::make('google_maps_url')
                                     ->label('URL Google Maps Embed')
-                                    ->placeholder('https://maps.google.com/maps?...'),
+                                    ->placeholder('https://maps.google.com/maps?q=...&output=embed')
+                                    ->helperText('Gunakan URL embed iframe Google Maps.'),
                             ]),
 
                             Textarea::make('address')
@@ -103,12 +105,16 @@ class SiteSettingForm
                             FileUpload::make('logo')
                                 ->label('Logo Utama Website')
                                 ->image()
+                                ->disk('public')
+                                ->visibility('public')
                                 ->directory('settings/logo')
-                                ->helperText('Format PNG transparan disarankan (tinggi ~40px).'),
+                                ->helperText('Opsional: menggantikan logo SVG default di header dan footer (tinggi ~40px).'),
 
                             FileUpload::make('favicon')
                                 ->label('Favicon Tab Browser')
                                 ->image()
+                                ->disk('public')
+                                ->visibility('public')
                                 ->directory('settings/favicon')
                                 ->helperText('Format ICO atau PNG (32x32 px).'),
                         ]),

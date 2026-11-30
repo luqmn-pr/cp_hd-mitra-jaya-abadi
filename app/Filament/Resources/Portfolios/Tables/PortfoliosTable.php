@@ -19,6 +19,7 @@ class PortfoliosTable
             ->columns([
                 ImageColumn::make('cover_image')
                     ->label('Sampul')
+                    ->disk('public')
                     ->rounded('lg'),
 
                 TextColumn::make('title')

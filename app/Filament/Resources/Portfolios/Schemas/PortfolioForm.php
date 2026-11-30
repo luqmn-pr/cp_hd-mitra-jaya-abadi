@@ -69,6 +69,8 @@ class PortfolioForm
                                     FileUpload::make('path')
                                         ->label('Foto')
                                         ->image()
+                                        ->disk('public')
+                                        ->visibility('public')
                                         ->directory('portfolio/gallery')
                                         ->required(),
                                     TextInput::make('caption')
@@ -89,7 +91,10 @@ class PortfolioForm
                             FileUpload::make('cover_image')
                                 ->label('Foto Sampul Utama')
                                 ->image()
-                                ->directory('portfolio/covers'),
+                                ->disk('public')
+                                ->visibility('public')
+                                ->directory('portfolios')
+                                ->helperText('Disimpan di storage/app/public/portfolios. Untuk deploy Vercel static routing, salin file gambar baru ke public/images/.'),
 
                             Select::make('status')
                                 ->label('Status')

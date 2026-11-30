@@ -15,6 +15,7 @@ class SiteSettingsTable
             ->columns([
                 ImageColumn::make('logo')
                     ->label('Logo')
+                    ->disk('public')
                     ->rounded('md'),
 
                 TextColumn::make('company_name')

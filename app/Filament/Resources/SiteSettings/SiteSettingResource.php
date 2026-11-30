@@ -28,6 +28,8 @@ class SiteSettingResource extends Resource
 
     protected static ?string $slug = 'kontak';
 
+    protected static ?int $navigationSort = 5;
+
     public static function canCreate(): bool
     {
         // Only allow 1 site setting record

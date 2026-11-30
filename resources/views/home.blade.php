@@ -5,84 +5,126 @@
 
 @section('content')
 
+@php
+    $heroSection = $sections->get('hero');
+    $aboutSection = $sections->get('about_intro');
+    $servicesSection = $sections->get('services_intro');
+    $portfolioSection = $sections->get('portfolio_intro');
+    $partnersSection = $sections->get('partners_intro');
+    $ctaSection = $sections->get('cta');
+@endphp
+
 {{-- ==========================================
      1. HERO SECTION (#beranda)
      (Balanced 50:50 Symmetry, Harmonious Proportions & Controlled Whitespace)
      ========================================== --}}
+@if($heroSection?->is_active ?? true)
 <section id="beranda" class="relative bg-white pt-6 sm:pt-8 lg:pt-10 pb-8 sm:pb-10 lg:pb-12">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
 
             <!-- Left: Hero Headline & Action (6 cols - Balanced 50:50 Symmetry) -->
+            @php
+                $heroTitle = $heroSection?->title ?: 'Solusi Terpadu untuk Berbagai Kebutuhan';
+                $heroSubtitle = $heroSection?->subtitle ?: 'Bervariasi, Berkualitas, Terpercaya, dan Amanah.';
+                $heroDescription = $heroSection?->description ?: 'Dari pengembangan sistem informasi, konveksi, percetakan, serta pengadaan barang dan jasa lainnya, HD Mitra Jaya Abadi hadir sebagai mitra terpercaya untuk mendukung kebutuhan Anda, khususnya di lingkungan perguruan tinggi.';
+                $heroDescriptionHtml = str_replace(
+                    'HD Mitra Jaya Abadi',
+                    '<strong class="text-[#0F172A] font-semibold">HD&nbsp;Mitra&nbsp;Jaya&nbsp;Abadi</strong>',
+                    e($heroDescription)
+                );
+            @endphp
             <div class="lg:col-span-6">
                 <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] xl:text-[2.9rem] 2xl:text-[3.15rem] font-bold text-[#0F172A] leading-[1.18] tracking-tight">
-                    <span class="relative inline-block text-[#2B3990] font-normal">
-                        Solusi Terpadu
-                        <!-- Hand-drawn style decorative SVG curved underline in Brand Crimson Red -->
-                        <svg class="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#E30613]" viewBox="0 0 200 12" fill="none" preserveAspectRatio="none">
-                            <path d="M3 9C60 2 140 2 197 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-                        </svg>
-                    </span>
-                    <span class="text-[#0F172A] font-extrabold"> untuk</span><br>
-                    <span class="text-[#0F172A] font-extrabold">Berbagai Kebutuhan</span>
+                    @if($heroTitle === 'Solusi Terpadu untuk Berbagai Kebutuhan')
+                        <span class="relative inline-block text-[#2B3990] font-normal">
+                            Solusi Terpadu
+                            <!-- Hand-drawn style decorative SVG curved underline in Brand Crimson Red -->
+                            <svg class="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#E30613]" viewBox="0 0 200 12" fill="none" preserveAspectRatio="none">
+                                <path d="M3 9C60 2 140 2 197 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="text-[#0F172A] font-extrabold"> untuk</span><br>
+                        <span class="text-[#0F172A] font-extrabold">Berbagai Kebutuhan</span>
+                    @elseif(str_starts_with($heroTitle, 'Solusi Terpadu'))
+                        <span class="relative inline-block text-[#2B3990] font-normal">
+                            Solusi Terpadu
+                            <svg class="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#E30613]" viewBox="0 0 200 12" fill="none" preserveAspectRatio="none">
+                                <path d="M3 9C60 2 140 2 197 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="text-[#0F172A] font-extrabold">{{ substr($heroTitle, strlen('Solusi Terpadu')) }}</span>
+                    @else
+                        <span class="text-[#0F172A] font-extrabold">{{ $heroTitle }}</span>
+                    @endif
                 </h1>
 
                 <p class="mt-3.5 sm:mt-4 text-xl sm:text-2xl lg:text-[1.45rem] xl:text-[1.65rem] font-bold text-[#0F172A] leading-snug tracking-tight">
-                    Bervariasi, Berkualitas, Terpercaya, dan Amanah.
+                    {{ $heroSubtitle }}
                 </p>
 
                 <p class="mt-2.5 text-sm sm:text-base lg:text-[15.5px] text-slate-700 font-normal leading-relaxed max-w-xl">
-                    Dari pengembangan sistem informasi, konveksi, percetakan, serta pengadaan barang dan jasa lainnya, <strong class="text-[#0F172A] font-semibold">HD&nbsp;Mitra&nbsp;Jaya&nbsp;Abadi</strong> hadir sebagai mitra terpercaya untuk mendukung kebutuhan Anda, khususnya di lingkungan perguruan tinggi.
+                    {!! $heroDescriptionHtml !!}
                 </p>
 
                 <!-- Action Button: Soft Light Gray Pill with 4-square Grid Icon (Unified Slate Style) -->
                 <div class="mt-6 sm:mt-7">
-                    <a href="#layanan" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-[#0F172A] hover:text-[#2B3990] font-medium text-xs sm:text-sm transition-all shadow-2xs group border border-slate-200/60">
+                    <a href="{{ $heroSection?->button_url ?: '#layanan' }}" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-[#0F172A] hover:text-[#2B3990] font-medium text-xs sm:text-sm transition-all shadow-2xs group border border-slate-200/60">
                         <svg class="w-4 h-4 text-slate-600 group-hover:text-[#2B3990] transition-colors" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
                         </svg>
-                        <span>Lihat Layanan Kami</span>
+                        <span>{{ $heroSection?->button_label ?: 'Lihat Layanan Kami' }}</span>
                     </a>
                 </div>
             </div>
 
             <!-- Right: 3-Slice Triptych Visual (6 cols - Balanced 50:50 Symmetry) -->
             <div class="lg:col-span-6">
-                <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 h-[290px] sm:h-[320px] lg:h-[340px] xl:h-[360px]">
-                    <!-- Slice 1: Left 1/3 (Map Ijazah & Percetakan) -->
-                    <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/80 bg-slate-100 group">
-                        <img src="{{ asset('images/hero-4services.jpg') }}" 
-                             alt="Dokumentasi Layanan CV. HD Mitra Jaya Abadi - Bagian 1" 
-                             class="absolute inset-0 w-[300%] max-w-none h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                             style="left: 0%;">
+                @if(! empty($heroSection?->image))
+                    <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/80 bg-slate-100 h-[290px] sm:h-[320px] lg:h-[340px] xl:h-[360px]">
+                        <img src="{{ Storage::url($heroSection->image) }}" 
+                             alt="{{ $heroTitle }}" 
+                             class="w-full h-full object-cover">
                     </div>
+                @else
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 h-[290px] sm:h-[320px] lg:h-[340px] xl:h-[360px]">
+                        <!-- Slice 1: Left 1/3 (Map Ijazah & Percetakan) -->
+                        <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/80 bg-slate-100 group">
+                            <img src="{{ asset('images/hero-4services.jpg') }}" 
+                                 alt="Dokumentasi Layanan CV. HD Mitra Jaya Abadi - Bagian 1" 
+                                 class="absolute inset-0 w-[300%] max-w-none h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                                 style="left: 0%;">
+                        </div>
 
-                    <!-- Slice 2: Middle 1/3 (Toga Wisuda & Cinderamata Plakat) -->
-                    <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/80 bg-slate-100 group sm:-translate-y-2 transition-transform duration-300">
-                        <img src="{{ asset('images/hero-4services.jpg') }}" 
-                             alt="Dokumentasi Layanan CV. HD Mitra Jaya Abadi - Bagian 2" 
-                             class="absolute inset-0 w-[300%] max-w-none h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                             style="left: -100%;">
-                    </div>
+                        <!-- Slice 2: Middle 1/3 (Toga Wisuda & Cinderamata Plakat) -->
+                        <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/80 bg-slate-100 group sm:-translate-y-2 transition-transform duration-300">
+                            <img src="{{ asset('images/hero-4services.jpg') }}" 
+                                 alt="Dokumentasi Layanan CV. HD Mitra Jaya Abadi - Bagian 2" 
+                                 class="absolute inset-0 w-[300%] max-w-none h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                                 style="left: -100%;">
+                        </div>
 
-                    <!-- Slice 3: Right 1/3 (Tumbler & Laptop SIAKAD) -->
-                    <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/80 bg-slate-100 group">
-                        <img src="{{ asset('images/hero-4services.jpg') }}" 
-                             alt="Dokumentasi Layanan CV. HD Mitra Jaya Abadi - Bagian 3" 
-                             class="absolute inset-0 w-[300%] max-w-none h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                             style="left: -200%;">
+                        <!-- Slice 3: Right 1/3 (Tumbler & Laptop SIAKAD) -->
+                        <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/80 bg-slate-100 group">
+                            <img src="{{ asset('images/hero-4services.jpg') }}" 
+                                 alt="Dokumentasi Layanan CV. HD Mitra Jaya Abadi - Bagian 3" 
+                                 class="absolute inset-0 w-[300%] max-w-none h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                                 style="left: -200%;">
+                        </div>
                     </div>
-                </div>
+                @endif
             </div>
 
         </div>
     </div>
 </section>
+@endif
 
 {{-- ==========================================
      2. TENTANG KAMI SECTION (#tentang-kami)
      (Flush Bounding Box, Matched Grid Gaps & Symmetric Cadence)
      ========================================== --}}
+@if($aboutSection?->is_active ?? true)
 <section id="tentang-kami" class="pt-4 sm:pt-6 lg:pt-8 pb-14 lg:pb-16 bg-white">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
         
@@ -90,82 +132,101 @@
 
             <!-- Left: Asymmetric Photo Collage (Flush Bounding Box 340-360px matching Hero) -->
             <div class="lg:col-span-6">
-                <div class="h-[290px] sm:h-[320px] lg:h-[340px] xl:h-[360px] grid grid-cols-12 gap-2.5 sm:gap-3">
-                    
-                    <!-- Sub-col 1: Top Wide SIAKAD + Bottom 3 Micro-Thumbnails (7 cols) -->
-                    <div class="col-span-7 flex flex-col gap-2.5 sm:gap-3 h-full">
-                        <!-- Top wide photo: fills remaining height -->
-                        <div class="flex-1 w-full rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 bg-slate-900 group">
-                            <img src="{{ asset('images/system-siakad.jpg') }}" 
-                                 alt="Sistem Informasi Akademik (SIAKAD) &amp; Repository Kampus" 
-                                 loading="lazy" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-
-                        <!-- Bottom row: 3 micro-photos (fixed compact height) -->
-                        <div class="grid grid-cols-3 gap-2 sm:gap-2.5 h-[70px] sm:h-[80px] lg:h-[85px] shrink-0">
-                            <div class="h-full rounded-xl overflow-hidden shadow-2xs border border-slate-200/80 bg-slate-100">
-                                <img src="{{ asset('images/product-3-map.jpg') }}" 
-                                     alt="Map Ijazah Foil Emas" 
-                                     loading="lazy" 
-                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-                            </div>
-                            <div class="h-full rounded-xl overflow-hidden shadow-2xs border border-slate-200/80 bg-slate-100">
-                                <img src="{{ asset('images/product-1-trophy.jpg') }}" 
-                                     alt="Plakat Wisudawan" 
-                                     loading="lazy" 
-                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-                            </div>
-                            <div class="h-full rounded-xl overflow-hidden shadow-2xs border border-slate-200/80 bg-slate-100">
-                                <img src="{{ asset('images/product-4-tumbler.jpg') }}" 
-                                     alt="Tumbler Custom" 
-                                     loading="lazy" 
-                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-                            </div>
-                        </div>
+                @if(! empty($aboutSection?->image))
+                    <div class="h-[290px] sm:h-[320px] lg:h-[340px] xl:h-[360px] rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 bg-slate-100">
+                        <img src="{{ Storage::url($aboutSection->image) }}" 
+                             alt="{{ $aboutSection->title ?? 'Tentang CV. HD Mitra Jaya Abadi' }}" 
+                             loading="lazy" 
+                             class="w-full h-full object-cover">
                     </div>
+                @else
+                    <div class="h-[290px] sm:h-[320px] lg:h-[340px] xl:h-[360px] grid grid-cols-12 gap-2.5 sm:gap-3">
+                        
+                        <!-- Sub-col 1: Top Wide SIAKAD + Bottom 3 Micro-Thumbnails (7 cols) -->
+                        <div class="col-span-7 flex flex-col gap-2.5 sm:gap-3 h-full">
+                            <!-- Top wide photo: fills remaining height -->
+                            <div class="flex-1 w-full rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 bg-slate-900 group">
+                                <img src="{{ asset('images/system-siakad.jpg') }}" 
+                                     alt="Sistem Informasi Akademik (SIAKAD) &amp; Repository Kampus" 
+                                     loading="lazy" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            </div>
 
-                    <!-- Sub-col 2: Tall Vertical Toga Wisuda (5 cols, 100% full height) -->
-                    <div class="col-span-5 h-full">
-                        <div class="h-full w-full rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 bg-slate-100 group">
-                            <img src="{{ asset('images/product-2-toga.jpg') }}" 
-                                 alt="Konveksi Toga Wisuda &amp; Jas Almamater" 
-                                 loading="lazy" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <!-- Bottom row: 3 micro-photos (fixed compact height) -->
+                            <div class="grid grid-cols-3 gap-2 sm:gap-2.5 h-[70px] sm:h-[80px] lg:h-[85px] shrink-0">
+                                <div class="h-full rounded-xl overflow-hidden shadow-2xs border border-slate-200/80 bg-slate-100">
+                                    <img src="{{ asset('images/product-3-map.jpg') }}" 
+                                         alt="Map Ijazah Foil Emas" 
+                                         loading="lazy" 
+                                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                                </div>
+                                <div class="h-full rounded-xl overflow-hidden shadow-2xs border border-slate-200/80 bg-slate-100">
+                                    <img src="{{ asset('images/product-1-trophy.jpg') }}" 
+                                         alt="Plakat Wisudawan" 
+                                         loading="lazy" 
+                                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                                </div>
+                                <div class="h-full rounded-xl overflow-hidden shadow-2xs border border-slate-200/80 bg-slate-100">
+                                    <img src="{{ asset('images/product-4-tumbler.jpg') }}" 
+                                         alt="Tumbler Custom" 
+                                         loading="lazy" 
+                                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                                </div>
+                            </div>
                         </div>
-                    </div>
 
-                </div>
+                        <!-- Sub-col 2: Tall Vertical Toga Wisuda (5 cols, 100% full height) -->
+                        <div class="col-span-5 h-full">
+                            <div class="h-full w-full rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 bg-slate-100 group">
+                                <img src="{{ asset('images/product-2-toga.jpg') }}" 
+                                     alt="Konveksi Toga Wisuda &amp; Jas Almamater" 
+                                     loading="lazy" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                        </div>
+
+                    </div>
+                @endif
             </div>
 
             <!-- Right: Balanced Editorial Narrative (6 cols) -->
+            @php
+                $aboutTitle = $aboutSection?->title ?: 'Jasa Pengadaan di Perguruan Tinggi Yang Berkualitas di Kota Bandung.';
+                $aboutRawDesc = $aboutSection?->description ?: "CV. HD MITRA JAYA ABADI merupakan perusahaan penyedia barang, jasa, dan solusi digital yang berfokus pada pemenuhan berbagai kebutuhan perguruan tinggi.\n\nBerbasis di Kota Bandung dan beroperasi sejak tahun 2021 dengan legalitas NIB 2008210031124, kami menghadirkan layanan pengembangan sistem informasi, konveksi, percetakan, serta pengadaan berbagai perlengkapan akademik dan operasional perguruan tinggi.\n\nKami berkomitmen memberikan produk berkualitas, pelayanan profesional, harga kompetitif, serta proses pengadaan yang transparan dan akuntabel, didukung kelengkapan administrasi dan dokumen perpajakan sesuai ketentuan.";
+                $aboutParagraphs = array_values(array_filter(preg_split('/\R{2,}/', trim($aboutRawDesc)) ?: []));
+                $nibValue = $settings->nib ?? '2008210031124';
+            @endphp
             <div class="lg:col-span-6 flex flex-col justify-center">
                 <h2 class="text-xl sm:text-2xl lg:text-[1.85rem] xl:text-[2rem] font-bold text-[#0F172A] leading-snug mb-3.5 tracking-tight">
-                    Jasa Pengadaan di Perguruan Tinggi Yang Berkualitas di Kota Bandung.
+                    {{ $aboutTitle }}
                 </h2>
 
                 <div class="space-y-3 text-xs sm:text-sm lg:text-[14px] xl:text-[15px] text-slate-700 leading-relaxed font-normal">
-                    <p>
-                        <strong class="text-[#0F172A] font-semibold">CV. HD MITRA JAYA ABADI</strong> merupakan perusahaan penyedia barang, jasa, dan solusi digital yang berfokus pada pemenuhan berbagai kebutuhan perguruan tinggi.
-                    </p>
-                    <p>
-                        Berbasis di Kota Bandung dan beroperasi sejak tahun 2021 dengan legalitas NIB <span class="font-medium text-[#0F172A]">{{ $settings->nib ?? '2008210031124' }}</span>, kami menghadirkan layanan pengembangan sistem informasi, konveksi, percetakan, serta pengadaan berbagai perlengkapan akademik dan operasional perguruan tinggi.
-                    </p>
-                    <p>
-                        Kami berkomitmen memberikan produk berkualitas, pelayanan profesional, harga kompetitif, serta proses pengadaan yang transparan dan akuntabel, didukung kelengkapan administrasi dan dokumen perpajakan sesuai ketentuan.
-                    </p>
+                    @foreach($aboutParagraphs as $paragraph)
+                        @php
+                            $formattedParagraph = str_replace(
+                                ['CV. HD MITRA JAYA ABADI', '2008210031124'],
+                                [
+                                    '<strong class="text-[#0F172A] font-semibold">CV. HD MITRA JAYA ABADI</strong>',
+                                    '<span class="font-medium text-[#0F172A]">' . e($nibValue) . '</span>',
+                                ],
+                                e($paragraph)
+                            );
+                        @endphp
+                        <p>{!! $formattedParagraph !!}</p>
+                    @endforeach
                 </div>
 
                 <!-- Action CTA: Profil Perusahaan PDF Link -->
                 <div class="mt-5">
-                    <a href="https://hd-mjabadi.com/file/eprofil.pdf" 
+                    <a href="{{ $aboutSection?->button_url ?: 'https://hd-mjabadi.com/file/eprofil.pdf' }}" 
                        target="_blank" 
                        rel="noopener noreferrer"
                        class="inline-flex items-center gap-2.5 px-5 py-2.5 sm:py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-[#0F172A] hover:text-[#2B3990] font-medium text-xs sm:text-sm transition-all shadow-2xs group border border-slate-200/70">
                         <svg class="w-4 h-4 text-[#E30613]" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
                         </svg>
-                        <span>Unduh Profil Perusahaan</span>
+                        <span>{{ $aboutSection?->button_label ?: 'Unduh Profil Perusahaan' }}</span>
                         <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#2B3990] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                         </svg>
@@ -177,152 +238,68 @@
 
     </div>
 </section>
+@endif
 
 {{-- ==========================================
      3. LAYANAN KAMI (#layanan)
-     (4 Columns Visual Grid)
+     (4 Columns Visual Grid - Driven by Admin Layanan)
      ========================================== --}}
+@if($servicesSection?->is_active ?? true)
 <section id="layanan" class="py-12 sm:py-14 lg:py-16 bg-[#F8FAFC] border-b border-[#E2E8F0]">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
 
         <!-- Section Header -->
         <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
             <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-[2.65rem] font-extrabold text-[#0F172A] tracking-tight leading-tight">
-                Layanan Kami
+                {{ $servicesSection?->title ?: 'Layanan Kami' }}
             </h2>
             <p class="mt-2 sm:mt-2.5 text-sm sm:text-base lg:text-lg text-slate-700 font-medium leading-relaxed max-w-2xl mx-auto">
-                Solusi Terintegrasi untuk Mendukung Kebutuhan Akademik, Operasional, dan Transformasi Digital Perguruan Tinggi.
+                {{ $servicesSection?->description ?: 'Solusi Terintegrasi untuk Mendukung Kebutuhan Akademik, Operasional, dan Transformasi Digital Perguruan Tinggi.' }}
             </p>
         </div>
 
-        <!-- 4 Services Visual Grid (All 4 Visible in 1 Viewport on Desktop) -->
+        <!-- Services Visual Grid (All Active Services Driven by Admin) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+            @foreach($services as $service)
+                <a href="{{ route('service.detail', $service->slug) }}"
+                   class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-[#2B3990] shadow-2xs hover:shadow-xl hover:shadow-[#2B3990]/5 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group block">
+                    <div>
+                        <!-- Photo Header -->
+                        <div class="aspect-[16/10] {{ $service->slug === 'sistem-informasi' ? 'bg-slate-900' : 'bg-slate-100' }} overflow-hidden relative">
+                            <img src="{{ $service->getCardThumbnailUrl() }}" 
+                                 alt="{{ $service->name }}" 
+                                 loading="lazy" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
 
-            <!-- 1. Sistem Informasi & Solusi Digital -->
-            <a href="{{ route('service.detail', 'sistem-informasi') }}"
-               class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-[#2B3990] shadow-2xs hover:shadow-xl hover:shadow-[#2B3990]/5 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group block">
-                <div>
-                    <!-- Photo Header -->
-                    <div class="aspect-[16/10] bg-slate-900 overflow-hidden relative">
-                        <img src="{{ asset('images/system-siakad.jpg') }}" 
-                             alt="Sistem Informasi Akademik SIAKAD Kampus" 
-                             loading="lazy" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <!-- Card Body -->
+                        <div class="p-5">
+                            <h3 class="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#2B3990] transition-colors leading-snug">
+                                {{ $service->name }}
+                            </h3>
+                            <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed mt-2 font-normal">
+                                {{ $service->short_description }}
+                            </p>
+                        </div>
                     </div>
 
-                    <!-- Card Body -->
-                    <div class="p-5">
-                        <h3 class="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#2B3990] transition-colors leading-snug">
-                            Sistem Informasi &amp; Solusi Digital
-                        </h3>
-                        <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed mt-2 font-normal">
-                            Menyediakan layanan pengembangan dan implementasi sistem informasi, meliputi SIAKAD, repository, sistem persuratan elektronik, website institusi, serta aplikasi berbasis kebutuhan untuk mendukung efisiensi, tata kelola, dan transformasi digital perguruan tinggi.
-                        </p>
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#2B3990]">
+                        <span>{{ $servicesSection?->button_label ?: 'Lihat Detail Layanan' }}</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
                     </div>
-                </div>
-
-                <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#2B3990]">
-                    <span>Lihat Detail Layanan</span>
-                    <span class="group-hover:translate-x-1 transition-transform">→</span>
-                </div>
-            </a>
-
-            <!-- 2. Konveksi & Busana Akademik -->
-            <a href="{{ route('service.detail', 'konveksi') }}"
-               class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-[#2B3990] shadow-2xs hover:shadow-xl hover:shadow-[#2B3990]/5 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group block">
-                <div>
-                    <!-- Photo Header -->
-                    <div class="aspect-[16/10] bg-slate-100 overflow-hidden relative">
-                        <img src="{{ asset('images/product-2-toga.jpg') }}" 
-                             alt="Paket Toga Wisuda & Jas Almamater" 
-                             loading="lazy" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-
-                    <!-- Card Body -->
-                    <div class="p-5">
-                        <h3 class="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#2B3990] transition-colors leading-snug">
-                            Konveksi &amp; Busana Akademik
-                        </h3>
-                        <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed mt-2 font-normal">
-                            Menyediakan layanan produksi berbagai kebutuhan busana akademik dan institusional, meliputi toga wisuda, jas almamater, seragam kerja, jaket, jersey, serta atribut akademik dengan pilihan bahan, desain, dan spesifikasi sesuai kebutuhan pelanggan.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#2B3990]">
-                    <span>Lihat Detail Layanan</span>
-                    <span class="group-hover:translate-x-1 transition-transform">→</span>
-                </div>
-            </a>
-
-            <!-- 3. Percetakan & Produk Kreatif -->
-            <a href="{{ route('service.detail', 'percetakan') }}"
-               class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-[#2B3990] shadow-2xs hover:shadow-xl hover:shadow-[#2B3990]/5 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group block">
-                <div>
-                    <!-- Photo Header -->
-                    <div class="aspect-[16/10] bg-slate-100 overflow-hidden relative">
-                        <img src="{{ asset('images/product-3-map.jpg') }}" 
-                             alt="Map Ijazah Hardcover Foil Emas" 
-                             loading="lazy" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-
-                    <!-- Card Body -->
-                    <div class="p-5">
-                        <h3 class="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#2B3990] transition-colors leading-snug">
-                            Percetakan &amp; Produk Kreatif
-                        </h3>
-                        <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed mt-2 font-normal">
-                            Menyediakan berbagai kebutuhan percetakan akademik dan institusional, meliputi map ijazah, buku wisuda, sertifikat, brosur, buku, kuitansi, serta media publikasi dan promosi dengan desain yang dapat disesuaikan dengan identitas institusi.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#2B3990]">
-                    <span>Lihat Detail Layanan</span>
-                    <span class="group-hover:translate-x-1 transition-transform">→</span>
-                </div>
-            </a>
-
-            <!-- 4. Pengadaan Barang & Jasa -->
-            <a href="{{ route('service.detail', 'pengadaan-barang-jasa-lainnya') }}"
-               class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-[#2B3990] shadow-2xs hover:shadow-xl hover:shadow-[#2B3990]/5 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group block">
-                <div>
-                    <!-- Photo Header -->
-                    <div class="aspect-[16/10] bg-slate-100 overflow-hidden relative">
-                        <img src="{{ asset('images/product-1-trophy.jpg') }}" 
-                             alt="Plakat Patung Wisudawan Eksklusif" 
-                             loading="lazy" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-
-                    <!-- Card Body -->
-                    <div class="p-5">
-                        <h3 class="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#2B3990] transition-colors leading-snug">
-                            Pengadaan Barang &amp; Jasa Lainnya
-                        </h3>
-                        <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed mt-2 font-normal">
-                            Menyediakan solusi pengadaan barang dan jasa untuk mendukung kebutuhan akademik, operasional, serta penyelenggaraan kegiatan di perguruan tinggi.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#2B3990]">
-                    <span>Lihat Detail Layanan</span>
-                    <span class="group-hover:translate-x-1 transition-transform">→</span>
-                </div>
-            </a>
-
+                </a>
+            @endforeach
         </div>
 
     </div>
 </section>
+@endif
 
 {{-- ==========================================
      4. PORTOFOLIO PROYEK (#portofolio)
      (Integrated Single-Page Filterable Gallery)
      ========================================== --}}
+@if($portfolioSection?->is_active ?? true)
 <section id="portofolio" class="py-16 lg:py-20 bg-white border-b border-[#E2E8F0]">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
 
@@ -330,15 +307,15 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
             <div>
                 <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#0F172A] tracking-tight leading-tight">
-                    Portofolio Perusahaan
+                    {{ $portfolioSection?->title ?: 'Portofolio Perusahaan' }}
                 </h2>
                 <p class="text-slate-700 text-sm sm:text-base leading-relaxed mt-2.5 max-w-xl font-normal">
-                    Bukti nyata pengalaman dan komitmen kami dalam menghadirkan produk, layanan, dan solusi terintegrasi untuk mendukung kebutuhan perguruan tinggi dan berbagai institusi.
+                    {{ $portfolioSection?->description ?: 'Bukti nyata pengalaman dan komitmen kami dalam menghadirkan produk, layanan, dan solusi terintegrasi untuk mendukung kebutuhan perguruan tinggi dan berbagai institusi.' }}
                 </p>
             </div>
             <div class="flex items-center gap-3 shrink-0 self-start md:self-end">
-                <a href="{{ route('portfolio') }}" class="btn-outline text-xs sm:text-sm px-4 sm:px-5 py-2.5 shrink-0">
-                    <span>Lihat Seluruh Arsip ({{ $allPortfolios->count() }} Proyek)</span>
+                <a href="{{ $portfolioSection?->button_url ?: route('portfolio') }}" class="btn-outline text-xs sm:text-sm px-4 sm:px-5 py-2.5 shrink-0">
+                    <span>{{ $portfolioSection?->button_label ?: 'Lihat Seluruh Arsip' }} ({{ $allPortfolios->count() }} Proyek)</span>
                     <span>→</span>
                 </a>
 
@@ -361,33 +338,20 @@
             </div>
         </div>
 
-        <!-- Filter Buttons (Vanilla JS Filter) -->
+        <!-- Filter Buttons (Vanilla JS Filter - Driven by Admin Layanan) -->
         <div class="flex flex-wrap items-center gap-2 mb-10 pb-4 border-b border-[#E2E8F0]" role="tablist">
             <button type="button" 
                     data-filter="all" 
                     class="portfolio-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-[#2B3990] text-white shadow-2xs">
                 Semua Kategori ({{ $allPortfolios->count() }})
             </button>
-            <button type="button" 
-                    data-filter="sistem-informasi" 
-                    class="portfolio-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-[#334155] border border-slate-200 hover:border-[#2B3990] hover:text-[#2B3990]">
-                Sistem Informasi &amp; Solusi Digital
-            </button>
-            <button type="button" 
-                    data-filter="konveksi" 
-                    class="portfolio-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-[#334155] border border-slate-200 hover:border-[#2B3990] hover:text-[#2B3990]">
-                Konveksi &amp; Busana Akademik
-            </button>
-            <button type="button" 
-                    data-filter="percetakan" 
-                    class="portfolio-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-[#334155] border border-slate-200 hover:border-[#2B3990] hover:text-[#2B3990]">
-                Percetakan &amp; Produk Kreatif
-            </button>
-            <button type="button" 
-                    data-filter="pengadaan-barang-jasa-lainnya" 
-                    class="portfolio-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-[#334155] border border-slate-200 hover:border-[#2B3990] hover:text-[#2B3990]">
-                Pengadaan Barang &amp; Jasa Lainnya
-            </button>
+            @foreach($services as $service)
+                <button type="button" 
+                        data-filter="{{ $service->slug }}" 
+                        class="portfolio-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-[#334155] border border-slate-200 hover:border-[#2B3990] hover:text-[#2B3990]">
+                    {{ $service->name }}
+                </button>
+            @endforeach
         </div>
 
         <!-- Portfolio Cards Grid -->
@@ -463,20 +427,21 @@
 
     </div>
 </section>
+@endif
 
 {{-- ==========================================
      5. MITRA & REKANAN KAMPUS (#mitra)
      ========================================== --}}
-@if($partners->isNotEmpty())
+@if(($partnersSection?->is_active ?? true) && $partners->isNotEmpty())
 <section id="mitra" class="py-12 sm:py-14 bg-white border-b border-[#E2E8F0]">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
         
         <div class="text-center max-w-3xl mx-auto mb-10">
             <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-                Klien &amp; Mitra Kami
+                {{ $partnersSection?->title ?: 'Klien & Mitra Kami' }}
             </h2>
             <p class="text-xs sm:text-sm lg:text-[15px] text-[#334155] mt-3 leading-relaxed font-normal">
-                Dipercaya oleh berbagai perguruan tinggi dan institusi dalam memenuhi kebutuhan akademik dan operasional. Kami berkomitmen membangun hubungan profesional yang berlandaskan kualitas, kepercayaan, dan kepuasan pelanggan.
+                {{ $partnersSection?->description ?: 'Dipercaya oleh berbagai perguruan tinggi dan institusi dalam memenuhi kebutuhan akademik dan operasional. Kami berkomitmen membangun hubungan profesional yang berlandaskan kualitas, kepercayaan, dan kepuasan pelanggan.' }}
             </p>
         </div>
 
@@ -504,15 +469,16 @@
 {{-- ==========================================
      6. HUBUNGI KAMI (#kontak)
      ========================================== --}}
+@if($ctaSection?->is_active ?? true)
 <section id="kontak" class="py-14 sm:py-16 lg:py-20 bg-[#F8FAFC] border-b border-[#E2E8F0]">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
 
         <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
-                Wujudkan Kebutuhan Institusi Anda Bersama Kami
+                {{ $ctaSection?->title ?: 'Wujudkan Kebutuhan Institusi Anda Bersama Kami' }}
             </h2>
             <p class="text-xs sm:text-sm lg:text-base text-slate-700 mt-3 font-normal leading-relaxed max-w-2xl mx-auto">
-                Konsultasikan kebutuhan percetakan, konveksi, pengadaan barang dan jasa, serta pengembangan sistem informasi bersama tim kami. Kami siap memberikan solusi yang tepat, berkualitas, dan sesuai dengan kebutuhan institusi Anda.
+                {{ $ctaSection?->description ?: 'Konsultasikan kebutuhan percetakan, konveksi, pengadaan barang dan jasa, serta pengembangan sistem informasi bersama tim kami. Kami siap memberikan solusi yang tepat, berkualitas, dan sesuai dengan kebutuhan institusi Anda.' }}
             </p>
         </div>
 
@@ -524,10 +490,10 @@
                     <div class="p-6 sm:p-8">
                         <div class="border-b border-slate-100 pb-4 mb-5">
                             <h3 class="text-lg sm:text-xl font-bold text-[#0F172A]">
-                                Informasi &amp; Kontak Perusahaan
+                                {{ $ctaSection?->subtitle ?: 'Informasi & Kontak Perusahaan' }}
                             </h3>
                             <p class="text-xs sm:text-[13px] text-slate-700 mt-1">
-                                Pusat Layanan, Konsultasi, Administrasi, dan Operasional CV. HD MITRA JAYA ABADI
+                                Pusat Layanan, Konsultasi, Administrasi, dan Operasional {{ strtoupper($settings->company_name ?? 'CV. HD MITRA JAYA ABADI') }}
                             </p>
                         </div>
 
@@ -553,7 +519,7 @@
                                 <div>
                                     <span class="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">Legalitas Perusahaan</span>
                                     <p class="text-xs sm:text-sm text-slate-700 mt-0.5 leading-relaxed">
-                                        NIB: <span class="font-mono font-semibold text-slate-800">{{ $settings->nib ?? '2008210031124' }}</span> · Akta Notaris Tina Martina, S.H., M.Kn.
+                                        NIB: <span class="font-mono font-semibold text-slate-800">{{ $settings->nib ?? '2008210031124' }}</span> · {{ $settings->notary_deed ?? 'Akta Notaris Tina Martina, S.H., M.Kn.' }}
                                     </p>
                                 </div>
                             </div>
@@ -610,7 +576,7 @@
                                     <svg class="w-5 h-5 text-[#25D366] shrink-0 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.453 3.484 1.328 5l-1.39 5.078 5.203-1.359c1.469.797 3.125 1.219 4.828 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.156.109-1.859-.109-.438-.141-.984-.328-1.703-.641-3-1.297-4.953-4.328-5.109-4.531-.156-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.266-.297.594-.375.797-.375.203 0 .391 0 .563.016.188.016.438-.078.688.531.266.641.891 2.172.969 2.328.078.156.125.344.016.547-.109.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.141.703-.078.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"/>
                                     </svg>
-                                    <span>Konsultasi via WhatsApp</span>
+                                    <span>{{ $ctaSection?->button_label ?: 'Konsultasi via WhatsApp' }}</span>
                                     <span class="text-white/80 group-hover:translate-x-1 transition-transform">→</span>
                                 </a>
                             </div>
@@ -657,6 +623,7 @@
 
     </div>
 </section>
+@endif
 
 {{-- ==========================================
      Vanilla JS: 6-Item Carousel & Dynamic Category Filtering

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\HomepageSection;
 use App\Models\Layanan;
 use App\Models\Portfolio;
 use App\Models\Service;
@@ -219,5 +220,64 @@ class CompanyProfilePageTest extends TestCase
 
         $responseInquiries = $this->actingAs($user)->get('/admin/inquiries');
         $responseInquiries->assertStatus(404);
+    }
+
+    public function test_filament_dashboard_displays_stats_widget_and_standardized_navigation(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get('/admin');
+
+        $response->assertStatus(200);
+        $response->assertSee('Section Beranda');
+        $response->assertSee('Layanan');
+        $response->assertSee('Portofolio');
+        $response->assertSee('Klien &amp; Mitra', false);
+        $response->assertSee('Kontak');
+        $response->assertSee('Layanan Aktif');
+        $response->assertSee('Portofolio Publik');
+        $response->assertSee('WhatsApp Layanan');
+        $response->assertSee('081220005260');
+    }
+
+    public function test_all_filament_resource_index_routes_are_accessible(): void
+    {
+        $user = User::factory()->create();
+
+        foreach ([
+            '/admin/homepage-sections',
+            '/admin/layanan',
+            '/admin/portfolios',
+            '/admin/partners',
+            '/admin/kontak',
+        ] as $route) {
+            $this->actingAs($user)->get($route)->assertStatus(200);
+        }
+    }
+
+    public function test_homepage_and_service_detail_reflect_admin_changes(): void
+    {
+        $hero = HomepageSection::where('section_key', 'hero')->firstOrFail();
+        $hero->update(['subtitle' => 'Tagline Baru Dari Admin Dashboard']);
+
+        $serviceCta = HomepageSection::where('section_key', 'service_cta')->firstOrFail();
+        $serviceCta->update(['title' => 'Judul Sidebar CTA Baru Dari Admin']);
+
+        $layanan = Layanan::where('slug', 'pengadaan-barang-jasa-lainnya')->firstOrFail();
+        $layanan->update([
+            'short_description' => 'Ringkasan Kartu Baru Dari Admin',
+            'description' => 'Deskripsi Detail Baru Dari Admin',
+        ]);
+
+        $homeResponse = $this->get(route('home'));
+        $homeResponse->assertStatus(200);
+        $homeResponse->assertSee('Tagline Baru Dari Admin Dashboard');
+        $homeResponse->assertSee('Ringkasan Kartu Baru Dari Admin');
+        $homeResponse->assertSee('Pengadaan Barang &amp; Jasa Lainnya', false);
+
+        $detailResponse = $this->get(route('service.detail', $layanan->slug));
+        $detailResponse->assertStatus(200);
+        $detailResponse->assertSee('Deskripsi Detail Baru Dari Admin');
+        $detailResponse->assertSee('Judul Sidebar CTA Baru Dari Admin');
     }
 }

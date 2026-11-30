@@ -18,6 +18,8 @@ class LayanansTable
             ->columns([
                 ImageColumn::make('thumbnail')
                     ->label('Thumbnail')
+                    ->disk('public')
+                    ->getStateUsing(fn ($record): ?string => $record->thumbnail ?: null)
                     ->circular(),
 
                 TextColumn::make('name')
@@ -31,10 +33,17 @@ class LayanansTable
                     ->color('gray')
                     ->copyable(),
 
+                TextColumn::make('portfolios_count')
+                    ->counts('portfolios')
+                    ->label('Portofolio')
+                    ->badge()
+                    ->color('success'),
+
                 TextColumn::make('features_count')
                     ->counts('features')
-                    ->label('Fitur')
-                    ->badge(),
+                    ->label('Cakupan')
+                    ->badge()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 IconColumn::make('is_active')
                     ->label('Aktif')

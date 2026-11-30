@@ -30,10 +30,13 @@
             <div class="flex items-center justify-between">
                 
                 <!-- Left: Official Company Logo -->
+                @php
+                    $brandLogoUrl = ! empty($settings?->logo) ? Storage::url($settings->logo) : asset('images/logo-icon.svg');
+                @endphp
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group" title="{{ $settings?->company_name ?? 'CV. HD Mitra Jaya Abadi' }}">
-                    <img src="{{ asset('images/logo-icon.svg') }}" 
+                    <img src="{{ $brandLogoUrl }}" 
                          alt="Logo {{ $settings?->company_name ?? 'CV. HD Mitra Jaya Abadi' }}" 
-                         class="w-10 h-10 shrink-0 group-hover:scale-105 transition-transform">
+                         class="w-10 h-10 shrink-0 object-contain group-hover:scale-105 transition-transform">
                     <div class="flex flex-col">
                         <span class="font-bold text-[#0F172A] text-base sm:text-lg tracking-tight leading-none group-hover:text-[#2B3990] transition-colors">
                             HD Mitra Jaya
@@ -159,9 +162,9 @@
                 <!-- Col 1: Company Identity (4 cols) -->
                 <div class="lg:col-span-4">
                     <div class="flex items-center gap-3 mb-4">
-                        <img src="{{ asset('images/logo-icon.svg') }}" 
+                        <img src="{{ $brandLogoUrl }}" 
                              alt="Logo {{ $settings?->company_name ?? 'CV. HD Mitra Jaya Abadi' }}" 
-                             class="w-9 h-9 shrink-0">
+                             class="w-9 h-9 shrink-0 object-contain">
                         <span class="font-bold text-[#0F172A] text-lg tracking-tight">
                             {{ $settings?->company_name ?? 'CV. HD MITRA JAYA ABADI' }}
                         </span>
@@ -207,26 +210,34 @@
                 <div class="lg:col-span-3">
                     <h3 class="text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-4">LAYANAN KAMI</h3>
                     <ul class="space-y-2.5 text-sm text-[#475569]">
-                        <li>
-                            <a href="{{ route('service.detail', 'sistem-informasi') }}" class="hover:text-[#2B3990] transition-colors">
-                                Sistem Informasi &amp; Solusi Digital
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('service.detail', 'konveksi') }}" class="hover:text-[#2B3990] transition-colors">
-                                Konveksi &amp; Busana Akademik
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('service.detail', 'percetakan') }}" class="hover:text-[#2B3990] transition-colors">
-                                Percetakan &amp; Produk Kreatif
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('service.detail', 'pengadaan-barang-jasa-lainnya') }}" class="hover:text-[#2B3990] transition-colors">
-                                Pengadaan Barang &amp; Jasa Lainnya
-                            </a>
-                        </li>
+                        @forelse(($footerServices ?? collect()) as $footerService)
+                            <li>
+                                <a href="{{ route('service.detail', $footerService->slug) }}" class="hover:text-[#2B3990] transition-colors">
+                                    {{ $footerService->name }}
+                                </a>
+                            </li>
+                        @empty
+                            <li>
+                                <a href="{{ route('service.detail', 'sistem-informasi') }}" class="hover:text-[#2B3990] transition-colors">
+                                    Sistem Informasi &amp; Solusi Digital
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('service.detail', 'konveksi') }}" class="hover:text-[#2B3990] transition-colors">
+                                    Konveksi &amp; Busana Akademik
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('service.detail', 'percetakan') }}" class="hover:text-[#2B3990] transition-colors">
+                                    Percetakan &amp; Produk Kreatif
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('service.detail', 'pengadaan-barang-jasa-lainnya') }}" class="hover:text-[#2B3990] transition-colors">
+                                    Pengadaan Barang &amp; Jasa Lainnya
+                                </a>
+                            </li>
+                        @endforelse
                     </ul>
                 </div>
 

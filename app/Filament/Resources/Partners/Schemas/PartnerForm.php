@@ -25,6 +25,8 @@ class PartnerForm
                         FileUpload::make('logo')
                             ->label('Logo Mitra (PNG Transparan disarankan)')
                             ->image()
+                            ->disk('public')
+                            ->visibility('public')
                             ->directory('partners'),
 
                         TextInput::make('website_url')

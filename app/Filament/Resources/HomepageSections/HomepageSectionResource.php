@@ -18,7 +18,15 @@ class HomepageSectionResource extends Resource
 {
     protected static ?string $model = HomepageSection::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHome;
+
+    protected static ?string $navigationLabel = 'Section Beranda';
+
+    protected static ?string $modelLabel = 'Section Beranda';
+
+    protected static ?string $pluralModelLabel = 'Section Beranda';
+
+    protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {

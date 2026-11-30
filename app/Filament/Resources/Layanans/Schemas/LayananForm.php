@@ -3,8 +3,6 @@
 namespace App\Filament\Resources\Layanans\Schemas;
 
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -39,33 +37,15 @@ class LayananForm
                             ]),
 
                             Textarea::make('short_description')
-                                ->label('Deskripsi Singkat')
-                                ->rows(3)
+                                ->label('Deskripsi Kartu Beranda')
+                                ->rows(4)
                                 ->required()
                                 ->helperText('Ditampilkan pada kartu layanan di beranda dan daftar layanan.'),
 
-                            RichEditor::make('description')
-                                ->label('Deskripsi Lengkap')
-                                ->helperText('Rincian layanan yang ditampilkan pada halaman detail.'),
-
-                            Repeater::make('features')
-                                ->relationship('features')
-                                ->label('Daftar Fitur / Produk Layanan')
-                                ->schema([
-                                    TextInput::make('title')
-                                        ->label('Judul Fitur / Produk')
-                                        ->required(),
-                                    TextInput::make('description')
-                                        ->label('Keterangan Singkat'),
-                                    TextInput::make('sort_order')
-                                        ->label('Urutan')
-                                        ->numeric()
-                                        ->default(0),
-                                ])
-                                ->columns(3)
-                                ->collapsible()
-                                ->itemLabel(fn (array $state): ?string => $state['title'] ?? null)
-                                ->defaultItems(1),
+                            Textarea::make('description')
+                                ->label('Deskripsi Header Halaman Detail')
+                                ->rows(4)
+                                ->helperText('Ditampilkan pada bagian atas (header) halaman detail layanan. Jika dikosongkan, otomatis menggunakan Deskripsi Kartu Beranda.'),
                         ]),
 
                     Section::make('Pengaturan & Media')
@@ -86,14 +66,20 @@ class LayananForm
                                 ->default(0),
 
                             FileUpload::make('thumbnail')
-                                ->label('Foto Thumbnail')
+                                ->label('Foto Thumbnail Kartu')
                                 ->image()
-                                ->directory('services/thumbnails'),
+                                ->disk('public')
+                                ->visibility('public')
+                                ->directory('services/thumbnails')
+                                ->helperText('Ditampilkan pada kartu layanan di beranda dan daftar layanan. Jika kosong, otomatis memakai gambar bawaan.'),
 
                             FileUpload::make('hero_image')
-                                ->label('Foto Sampul / Banner')
+                                ->label('Foto Sampul / Banner Detail')
                                 ->image()
-                                ->directory('services/banners'),
+                                ->disk('public')
+                                ->visibility('public')
+                                ->directory('services/banners')
+                                ->helperText('Opsional: ditampilkan sebagai banner lebar di bagian atas halaman detail layanan.'),
 
                             TextInput::make('meta_title')
                                 ->label('Meta Title (SEO)'),

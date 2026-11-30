@@ -24,52 +24,20 @@
 {{-- Services Grid --}}
 <section class="py-20 bg-white">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
-        @php
-            $serviceIcons = [
-                'percetakan' => 'M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z',
-                'konveksi' => 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z',
-                'pengadaan-barang-jasa-lainnya' => 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
-                'sistem-informasi' => 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
-            ];
-            $serviceThumbnails = [
-                'percetakan' => asset('images/product-3-map.jpg'),
-                'konveksi' => asset('images/product-2-toga.jpg'),
-                'pengadaan-barang-jasa-lainnya' => asset('images/product-1-trophy.jpg'),
-                'sistem-informasi' => null,
-            ];
-            $index = 1;
-        @endphp
-
         <div class="grid md:grid-cols-2 gap-8">
-            @foreach($services as $service)
+            @foreach($services as $index => $service)
                 <div class="bg-white rounded-2xl overflow-hidden border border-[#E2E8F0] hover:border-[#2B3990] transition-all duration-200 flex flex-col justify-between group shadow-2xs hover:shadow-md">
-                    @if(!empty($serviceThumbnails[$service->slug]))
-                        <div class="aspect-[16/7] overflow-hidden bg-slate-100 relative border-b border-[#E2E8F0]">
-                            <img src="{{ $serviceThumbnails[$service->slug] }}" 
-                                 alt="{{ $service->name }}"
-                                 loading="lazy"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-bold text-[#2B3990] border border-[#E2E8F0]">
-                                0{{ $index++ }}
-                            </span>
-                        </div>
-                    @endif
+                    <div class="aspect-[16/7] overflow-hidden bg-slate-100 relative border-b border-[#E2E8F0]">
+                        <img src="{{ $service->getCardThumbnailUrl() }}" 
+                             alt="{{ $service->name }}"
+                             loading="lazy"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-bold text-[#2B3990] border border-[#E2E8F0]">
+                            {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
+                        </span>
+                    </div>
                     <div class="p-8 sm:p-10 flex-1 flex flex-col justify-between">
                         <div>
-                            @if(empty($serviceThumbnails[$service->slug]))
-                                <!-- Header Card without image -->
-                                <div class="flex items-start justify-between gap-4 mb-6">
-                                    <div class="w-12 h-12 bg-[#F8FAFC] group-hover:bg-[#2B3990] rounded-xl flex items-center justify-center transition-colors text-[#0F172A] group-hover:text-white shrink-0">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="{{ $serviceIcons[$service->slug] ?? 'M5 13l4 4L19 7' }}"/>
-                                        </svg>
-                                    </div>
-                                    <span class="text-xs font-mono font-semibold text-[#475569] bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#E2E8F0]">
-                                        0{{ $index++ }}
-                                    </span>
-                                </div>
-                            @endif
-
                             <h2 class="text-2xl font-bold text-[#0F172A] group-hover:text-[#2B3990] transition-colors mb-3 leading-snug">
                                 {{ $service->name }}
                             </h2>
