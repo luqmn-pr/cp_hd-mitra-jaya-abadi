@@ -66,6 +66,7 @@ class LayanansTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('sort_order', 'asc')
+            ->recordActionsColumnLabel('Aksi')
             ->recordActions([
                 EditAction::make(),
             ])

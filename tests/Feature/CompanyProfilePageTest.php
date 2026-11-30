@@ -4,8 +4,10 @@ namespace Tests\Feature;
 
 use App\Models\HomepageSection;
 use App\Models\Layanan;
+use App\Models\Partner;
 use App\Models\Portfolio;
 use App\Models\Service;
+use App\Models\SiteSetting;
 use App\Models\User;
 use Database\Seeders\ContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -251,7 +253,32 @@ class CompanyProfilePageTest extends TestCase
             '/admin/partners',
             '/admin/kontak',
         ] as $route) {
-            $this->actingAs($user)->get($route)->assertStatus(200);
+            $response = $this->actingAs($user)->get($route);
+            $response->assertStatus(200);
+            $response->assertSee('Aksi');
+        }
+    }
+
+    public function test_all_filament_resource_edit_pages_are_accessible_with_full_grid(): void
+    {
+        $user = User::factory()->create();
+
+        $section = HomepageSection::firstOrFail();
+        $layanan = Layanan::firstOrFail();
+        $portfolio = Portfolio::firstOrFail();
+        $partner = Partner::firstOrFail();
+        $setting = SiteSetting::firstOrFail();
+
+        foreach ([
+            "/admin/homepage-sections/{$section->id}/edit",
+            "/admin/layanan/{$layanan->id}/edit",
+            "/admin/portfolios/{$portfolio->id}/edit",
+            "/admin/partners/{$partner->id}/edit",
+            "/admin/kontak/{$setting->id}/edit",
+        ] as $editRoute) {
+            $response = $this->actingAs($user)->get($editRoute);
+            $response->assertStatus(200);
+            $response->assertSee('--cols-lg: repeat(3, minmax(0, 1fr))', false);
         }
     }
 

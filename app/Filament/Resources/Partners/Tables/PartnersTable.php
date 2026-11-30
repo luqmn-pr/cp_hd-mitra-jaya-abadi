@@ -42,6 +42,7 @@ class PartnersTable
                     ->sortable(),
             ])
             ->defaultSort('sort_order', 'asc')
+            ->recordActionsColumnLabel('Aksi')
             ->recordActions([
                 EditAction::make(),
             ])

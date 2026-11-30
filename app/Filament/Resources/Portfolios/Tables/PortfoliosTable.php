@@ -38,6 +38,8 @@ class PortfoliosTable
                     ->label('Klien')
                     ->searchable()
                     ->sortable()
+                    ->limit(28)
+                    ->tooltip(fn ($record): ?string => $record->client_name)
                     ->color('gray'),
 
                 TextColumn::make('status')
@@ -76,6 +78,7 @@ class PortfoliosTable
                         'archived' => 'Archived',
                     ]),
             ])
+            ->recordActionsColumnLabel('Aksi')
             ->recordActions([
                 EditAction::make(),
             ])

@@ -54,6 +54,7 @@ class HomepageSectionsTable
                     ->sortable(),
             ])
             ->defaultSort('sort_order', 'asc')
+            ->recordActionsColumnLabel('Aksi')
             ->recordActions([
                 EditAction::make(),
             ])

@@ -16,11 +16,13 @@ class HomepageSectionForm
     public static function configure(Schema $schema): Schema
     {
         return $schema
+            ->columns(['default' => 1, 'lg' => 3])
             ->components([
                 Section::make('Konten Bagian Beranda & Halaman Layanan')
                     ->description('Setiap section terhubung langsung dengan judul, subjudul, deskripsi, dan tombol CTA pada tampilan website publik.')
+                    ->columnSpan(['default' => 1, 'lg' => 2])
                     ->schema([
-                        Grid::make(2)->schema([
+                        Grid::make(['default' => 1, 'md' => 2])->schema([
                             Select::make('section_key')
                                 ->label('Posisi Tampilan (Section)')
                                 ->options([
@@ -50,38 +52,37 @@ class HomepageSectionForm
 
                         Textarea::make('description')
                             ->label('Deskripsi / Teks Paragraf (Pisahkan paragraf dengan Enter 2x)')
-                            ->rows(6)
+                            ->rows(7)
                             ->helperText('Pada bagian Tentang Kami, pisahkan paragraf menggunakan baris kosong (Enter 2x).'),
+                    ]),
 
-                        Grid::make(2)->schema([
-                            TextInput::make('button_label')
-                                ->label('Teks Tombol CTA')
-                                ->placeholder('Contoh: Lihat Layanan Kami'),
+                Section::make('Tombol CTA, Media & Status')
+                    ->columnSpan(['default' => 1, 'lg' => 1])
+                    ->schema([
+                        TextInput::make('button_label')
+                            ->label('Teks Tombol CTA')
+                            ->placeholder('Contoh: Lihat Layanan Kami'),
 
-                            TextInput::make('button_url')
-                                ->label('Tautan Tombol')
-                                ->placeholder('#layanan atau /portfolio'),
-                        ]),
+                        TextInput::make('button_url')
+                            ->label('Tautan Tombol')
+                            ->placeholder('#layanan atau /portfolio'),
 
-                        Grid::make(3)->schema([
-                            FileUpload::make('image')
-                                ->label('Gambar Ilustrasi / Banner (Opsional)')
-                                ->image()
-                                ->disk('public')
-                                ->visibility('public')
-                                ->directory('homepage/sections')
-                                ->helperText('Pada Hero, menggantikan gambar triptych default bila diunggah.'),
+                        FileUpload::make('image')
+                            ->label('Gambar Ilustrasi / Banner (Opsional)')
+                            ->image()
+                            ->disk('public')
+                            ->visibility('public')
+                            ->directory('homepage/sections')
+                            ->helperText('Pada Hero, menggantikan gambar triptych default bila diunggah.'),
 
-                            TextInput::make('sort_order')
-                                ->label('Urutan Tampil')
-                                ->numeric()
-                                ->default(0),
+                        TextInput::make('sort_order')
+                            ->label('Urutan Tampil')
+                            ->numeric()
+                            ->default(0),
 
-                            Toggle::make('is_active')
-                                ->label('Tampilkan Section')
-                                ->default(true)
-                                ->inline(false),
-                        ]),
+                        Toggle::make('is_active')
+                            ->label('Tampilkan Section')
+                            ->default(true),
                     ]),
             ]);
     }

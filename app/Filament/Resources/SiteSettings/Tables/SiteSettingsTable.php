@@ -35,6 +35,7 @@ class SiteSettingsTable
                     ->label('Terakhir Diperbarui')
                     ->dateTime('d M Y H:i'),
             ])
+            ->recordActionsColumnLabel('Aksi')
             ->recordActions([
                 EditAction::make()->label('Ubah Kontak'),
             ]);
