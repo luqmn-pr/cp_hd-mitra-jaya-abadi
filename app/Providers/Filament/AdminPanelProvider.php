@@ -6,6 +6,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages\Dashboard;
 use Filament\Pages\Page;
 use Filament\Panel;
@@ -40,8 +41,14 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(fn () => view('filament.admin.logo'))
             ->brandLogoHeight('2.125rem')
             ->favicon(asset('images/logo-icon.svg'))
-            ->sidebarWidth('11.75rem')
+            ->sidebarWidth('14.25rem')
             ->sidebarCollapsibleOnDesktop()
+            ->navigationGroups([
+                NavigationGroup::make('Konten Website')
+                    ->collapsible(false),
+                NavigationGroup::make('Pengaturan')
+                    ->collapsible(false),
+            ])
             ->maxContentWidth(Width::Full)
             ->colors([
                 'primary' => Color::hex('#2B3990'),
@@ -122,10 +129,41 @@ class AdminPanelProvider extends PanelProvider
                         font-size: 0.71875rem !important;
                     }
 
-                    /* Compact sidebar items */
+                    /* Proportional, clean sidebar matching reference structure + brand theme */
+                    html:not(.dark) .fi-sidebar {
+                        background-color: #ffffff !important;
+                        border-inline-end: 1px solid #e2e8f0;
+                    }
+                    html.dark .fi-sidebar {
+                        background-color: #18181b !important;
+                        border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+                    }
+                    .fi-sidebar-nav-groups {
+                        margin-inline: 0 !important;
+                        gap: 1.125rem !important;
+                    }
+                    .fi-sidebar-group {
+                        gap: 0.25rem !important;
+                    }
+                    .fi-sidebar-group-btn {
+                        padding: 0.125rem 0.625rem !important;
+                    }
+                    .fi-sidebar-group-label {
+                        font-size: 0.71875rem !important;
+                        font-weight: 600 !important;
+                        letter-spacing: 0.02em;
+                        color: #64748b !important;
+                    }
+                    html.dark .fi-sidebar-group-label {
+                        color: #94a3b8 !important;
+                    }
+                    .fi-sidebar-group-items {
+                        gap: 0.25rem !important;
+                    }
                     .fi-sidebar-item-btn {
-                        padding: 0.4375rem 0.625rem !important;
-                        gap: 0.5rem !important;
+                        padding: 0.5rem 0.75rem !important;
+                        gap: 0.625rem !important;
+                        border-radius: 0.5rem !important;
                     }
                     .fi-sidebar-item-label {
                         font-size: 0.8125rem !important;
@@ -133,6 +171,17 @@ class AdminPanelProvider extends PanelProvider
                     .fi-sidebar-item-icon {
                         width: 1.125rem !important;
                         height: 1.125rem !important;
+                    }
+                    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+                        background-color: #2B3990 !important;
+                        box-shadow: 0 4px 10px -2px rgba(43, 57, 144, 0.25);
+                    }
+                    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+                    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
+                        color: #ffffff !important;
+                    }
+                    html:not(.dark) .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover {
+                        background-color: #f1f5f9 !important;
                     }
 
                     /* Table alignment standard: all headers centered, non-text & action cells centered */
@@ -178,9 +227,18 @@ class AdminPanelProvider extends PanelProvider
                     }
 
                     @media (min-width: 640px) and (max-width: 1279px) {
+                        .fi-main {
+                            padding-inline: 0.875rem !important;
+                        }
                         .fi-ta-header-cell,
                         .fi-ta-cell:not(.fi-ta-selection-cell) {
-                            padding-inline: 0.3125rem !important;
+                            padding-inline: 0.25rem !important;
+                        }
+                        .fi-ta-cell-service-name .fi-badge {
+                            white-space: normal !important;
+                            text-align: center;
+                            line-height: 1.2 !important;
+                            max-width: 8rem;
                         }
                     }
 
@@ -239,24 +297,23 @@ class AdminPanelProvider extends PanelProvider
                         z-index: 25;
                     }
 
-                    /* Compact desktop sidebar & spacious right content area */
+                    /* Proportional desktop sidebar & spacious right content area */
                     @media (min-width: 1024px) {
                         .fi-header-heading {
                             font-size: 1.375rem !important;
                         }
                         .fi-sidebar.fi-sidebar-open .fi-sidebar-nav {
-                            padding-inline: 0.5rem;
-                            padding-block: 0.75rem;
+                            padding: 1.125rem 0.875rem !important;
                         }
                         .fi-main {
-                            padding-inline: 1rem;
+                            padding-inline: 1.5rem;
                         }
                     }
 
                     /* Keep comfortable drawer width on mobile/tablet overlay */
                     @media (max-width: 1023px) {
                         .fi-sidebar.fi-sidebar-open {
-                            width: 15.5rem !important;
+                            width: 16rem !important;
                         }
                     }
 

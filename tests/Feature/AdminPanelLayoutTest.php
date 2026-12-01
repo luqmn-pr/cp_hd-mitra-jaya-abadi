@@ -35,7 +35,7 @@ class AdminPanelLayoutTest extends TestCase
     {
         $panel = Filament::getPanel('admin');
 
-        $this->assertSame('11.75rem', $panel->getSidebarWidth());
+        $this->assertSame('14.25rem', $panel->getSidebarWidth());
         $this->assertTrue($panel->isSidebarCollapsibleOnDesktop());
         $this->assertSame(Width::Full, $panel->getMaxContentWidth());
         $this->assertTrue(Page::$formActionsAreSticky);
@@ -57,6 +57,8 @@ class AdminPanelLayoutTest extends TestCase
 
         $dashboard = $this->actingAs($user)->get('/admin');
         $dashboard->assertStatus(200);
+        $dashboard->assertSee('Konten Website');
+        $dashboard->assertSee('Pengaturan');
         $dashboard->assertSee('select.fi-select-input', false);
         $dashboard->assertSee('filepond--drop-label', false);
         $dashboard->assertSee('fi-wi-stats-overview-stat-value', false);

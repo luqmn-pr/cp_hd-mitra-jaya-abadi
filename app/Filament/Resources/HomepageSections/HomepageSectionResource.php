@@ -13,12 +13,15 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class HomepageSectionResource extends Resource
 {
     protected static ?string $model = HomepageSection::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHome;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Konten Website';
 
     protected static ?string $navigationLabel = 'Section Beranda';
 
