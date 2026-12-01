@@ -161,7 +161,7 @@ class AdminPanelProvider extends PanelProvider
                         gap: 0.25rem !important;
                     }
                     .fi-sidebar-item-btn {
-                        padding: 0.5rem 0.75rem !important;
+                        padding: 0.5625rem 0.75rem !important;
                         gap: 0.625rem !important;
                         border-radius: 0.5rem !important;
                     }
@@ -213,7 +213,7 @@ class AdminPanelProvider extends PanelProvider
                         .fi-ta-text,
                         .fi-ta-icon,
                         .fi-ta-image {
-                            padding-block: 0.5rem !important;
+                            padding-block: 0.6875rem !important;
                             padding-inline: 0.25rem !important;
                         }
                         .fi-ta-text-item-label {
@@ -325,26 +325,26 @@ class AdminPanelProvider extends PanelProvider
                         .fi-ta-table-stacked-on-mobile > tbody {
                             display: flex !important;
                             flex-direction: column !important;
-                            gap: 0.5rem !important;
-                            padding: 0.5rem !important;
+                            gap: 0.75rem !important;
+                            padding: 0.625rem !important;
                             border-top: 0 !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr {
                             display: flex !important;
                             flex-wrap: wrap !important;
                             align-items: center !important;
-                            gap: 0.25rem 0.5rem !important;
-                            padding: 0.5625rem 0.6875rem !important;
+                            gap: 0.5625rem 0.625rem !important;
+                            padding: 0.9375rem 0.875rem !important;
                             border: 1px solid rgba(148, 163, 184, 0.22) !important;
-                            border-radius: 0.625rem !important;
+                            border-radius: 0.75rem !important;
                             background: rgba(148, 163, 184, 0.04) !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr:has(.fi-ta-selection-cell) {
-                            padding-inline-end: 2.25rem !important;
+                            padding-inline-end: 2.375rem !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-selection-cell {
-                            top: 0.5rem !important;
-                            inset-inline-end: 0.5rem !important;
+                            top: 0.875rem !important;
+                            inset-inline-end: 0.75rem !important;
                             padding: 0 !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell:not(.fi-ta-selection-cell) {
@@ -367,21 +367,21 @@ class AdminPanelProvider extends PanelProvider
                             padding: 0 !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell:has(.fi-ta-image) img {
-                            width: 2.25rem !important;
-                            height: 2.25rem !important;
+                            width: 2.5rem !important;
+                            height: 2.5rem !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > :is(.fi-ta-cell-title, .fi-ta-cell-name, .fi-ta-cell-company-name) {
                             flex: 1 1 60% !important;
                             min-width: 0 !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > :is(.fi-ta-cell-title, .fi-ta-cell-name, .fi-ta-cell-company-name) .fi-ta-text-item-label {
-                            font-size: 0.78125rem !important;
-                            line-height: 1.3 !important;
+                            font-size: 0.8125rem !important;
+                            line-height: 1.4 !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell:not(.fi-ta-selection-cell):not(:has(.fi-ta-image)):not(:has(.fi-ta-actions)):not(.fi-ta-cell-title):not(.fi-ta-cell-name):not(.fi-ta-cell-company-name) {
                             display: inline-flex !important;
                             align-items: center !important;
-                            gap: 0.25rem !important;
+                            gap: 0.3125rem !important;
                             max-width: 100% !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell:has(.fi-badge) .fi-ta-cell-label,
@@ -390,24 +390,24 @@ class AdminPanelProvider extends PanelProvider
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell > .fi-ta-cell-label {
                             padding: 0 !important;
-                            font-size: 0.625rem !important;
-                            line-height: 1.2 !important;
+                            font-size: 0.6875rem !important;
+                            line-height: 1.35 !important;
                             opacity: 0.72;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell > .fi-ta-cell-label::after {
                             content: ':';
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell > .fi-ta-cell-content {
-                            font-size: 0.6875rem !important;
-                            line-height: 1.25 !important;
+                            font-size: 0.75rem !important;
+                            line-height: 1.4 !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell .fi-ta-text,
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell .fi-ta-icon {
                             padding: 0 !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell .fi-ta-text-item-label {
-                            font-size: 0.6875rem !important;
-                            line-height: 1.25 !important;
+                            font-size: 0.75rem !important;
+                            line-height: 1.4 !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell:has(.fi-ta-actions) {
                             margin-inline-start: auto !important;
@@ -419,9 +419,9 @@ class AdminPanelProvider extends PanelProvider
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell:has(.fi-ta-actions) .fi-link,
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell:has(.fi-ta-actions) .fi-btn {
-                            font-size: 0.71875rem !important;
-                            padding: 0.25rem 0.5rem !important;
-                            min-height: 1.75rem !important;
+                            font-size: 0.75rem !important;
+                            padding: 0.375rem 0.625rem !important;
+                            min-height: 2rem !important;
                         }
                         .fi-sidebar-item-btn {
                             min-height: 2.375rem !important;
