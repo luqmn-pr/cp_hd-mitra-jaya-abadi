@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use Filament\Actions\CreateAction;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -28,6 +29,14 @@ class AdminPanelProvider extends PanelProvider
     public function boot(): void
     {
         Page::stickyFormActions();
+
+        CreateAction::configureUsing(static function (CreateAction $action): void {
+            $action->label(static function () use ($action): string {
+                $label = $action->getModelLabel();
+
+                return filled($label) ? "Tambah {$label}" : 'Tambah';
+            });
+        });
     }
 
     public function panel(Panel $panel): Panel

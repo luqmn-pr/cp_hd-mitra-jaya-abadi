@@ -103,4 +103,28 @@ class AdminPanelLayoutTest extends TestCase
         $portfolioEdit = $this->actingAs($user)->get("/admin/portfolios/{$portfolio->id}/edit");
         $portfolioEdit->assertSee('SEO (Opsional)');
     }
+
+    public function test_admin_table_create_buttons_use_tambah_label(): void
+    {
+        $user = User::factory()->create();
+
+        foreach ([
+            '/admin/homepage-sections' => 'Section Beranda',
+            '/admin/layanan' => 'Layanan',
+            '/admin/portfolios' => 'Portofolio',
+            '/admin/partners' => 'Klien & Mitra',
+        ] as $route => $tableName) {
+            $response = $this->actingAs($user)->get($route);
+            $response->assertStatus(200);
+            $response->assertSee("Tambah {$tableName}");
+            $response->assertDontSee("Buat {$tableName}");
+        }
+
+        SiteSetting::query()->delete();
+
+        $kontakResponse = $this->actingAs($user)->get('/admin/kontak');
+        $kontakResponse->assertStatus(200);
+        $kontakResponse->assertSee('Tambah Kontak');
+        $kontakResponse->assertDontSee('Buat Kontak');
+    }
 }
