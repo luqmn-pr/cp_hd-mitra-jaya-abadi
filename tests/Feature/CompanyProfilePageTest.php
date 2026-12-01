@@ -265,7 +265,7 @@ class CompanyProfilePageTest extends TestCase
         $sectionsIndex->assertDontSee('>Urutan<', false);
 
         $layananIndex = $this->actingAs($user)->get('/admin/layanan');
-        $layananIndex->assertDontSee('>Aktif<', false);
+        $layananIndex->assertSee('Status');
         $layananIndex->assertDontSee('>Unggulan<', false);
 
         $section = HomepageSection::firstOrFail();

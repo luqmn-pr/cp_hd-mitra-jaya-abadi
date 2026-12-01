@@ -19,7 +19,6 @@ class HomepageSectionsTable
                     ->label('Bagian Halaman')
                     ->badge()
                     ->wrapHeader()
-                    ->alignCenter()
                     ->formatStateUsing(fn (string $state): string => match ($state) {
                         'hero' => 'Hero Beranda',
                         'about_intro' => 'Tentang Kami',

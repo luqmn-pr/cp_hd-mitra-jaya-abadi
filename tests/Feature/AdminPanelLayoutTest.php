@@ -63,6 +63,9 @@ class AdminPanelLayoutTest extends TestCase
         $dashboard->assertSee('select.fi-select-input', false);
         $dashboard->assertSee('filepond--drop-label', false);
         $dashboard->assertSee('fi-wi-stats-overview-stat-value', false);
+        $dashboard->assertSee('.fi-wi-stats-overview .fi-section-content', false);
+        $dashboard->assertSee('.fi-wi-widget.fi-account-widget', false);
+        $dashboard->assertSee('.fi-main:has(.fi-ta)', false);
         $dashboard->assertSee('fi-sc-actions.fi-sticky', false);
         $dashboard->assertSee('text-overflow: ellipsis', false);
 
@@ -126,5 +129,29 @@ class AdminPanelLayoutTest extends TestCase
         $kontakResponse->assertStatus(200);
         $kontakResponse->assertSee('Tambah Kontak');
         $kontakResponse->assertDontSee('Buat Kontak');
+    }
+
+    public function test_admin_status_labels_are_consistent_across_tables_and_forms(): void
+    {
+        $user = User::factory()->create();
+
+        foreach (['/admin/layanan', '/admin/portfolios', '/admin/partners'] as $tableRoute) {
+            $response = $this->actingAs($user)->get($tableRoute);
+            $response->assertStatus(200);
+            $response->assertSee('Status');
+        }
+
+        $layanan = Layanan::firstOrFail();
+        $partner = Partner::firstOrFail();
+
+        foreach ([
+            "/admin/layanan/{$layanan->id}/edit",
+            "/admin/partners/{$partner->id}/edit",
+        ] as $editRoute) {
+            $response = $this->actingAs($user)->get($editRoute);
+            $response->assertStatus(200);
+            $response->assertSee('Status');
+            $response->assertDontSee('Status Aktif');
+        }
     }
 }

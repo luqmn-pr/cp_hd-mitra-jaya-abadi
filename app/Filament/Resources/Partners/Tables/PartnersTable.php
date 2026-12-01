@@ -8,6 +8,7 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 
 class PartnersTable
@@ -39,12 +40,19 @@ class PartnersTable
                     ->openUrlInNewTab(),
 
                 IconColumn::make('is_active')
-                    ->label('Aktif')
+                    ->label('Status')
                     ->boolean()
+                    ->tooltip(fn ($record): string => $record->is_active ? 'Aktif' : 'Non Aktif')
                     ->alignCenter()
                     ->sortable(),
             ])
             ->defaultSort('sort_order', 'asc')
+            ->filters([
+                TernaryFilter::make('is_active')
+                    ->label('Status')
+                    ->trueLabel('Aktif')
+                    ->falseLabel('Non Aktif'),
+            ])
             ->recordActionsColumnLabel('Aksi')
             ->recordActionsAlignment('fi-align-center')
             ->recordActions([

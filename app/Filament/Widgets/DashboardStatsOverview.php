@@ -56,7 +56,7 @@ class DashboardStatsOverview extends StatsOverviewWidget
                 ->url(PartnerResource::getUrl('index')),
 
             Stat::make('WhatsApp Layanan', $whatsapp)
-                ->description('Kontak resmi terhubung ke semua CTA')
+                ->description('Terhubung ke seluruh tombol CTA')
                 ->descriptionIcon(Heroicon::OutlinedPhone)
                 ->color('warning')
                 ->url(SiteSettingResource::getUrl('index')),

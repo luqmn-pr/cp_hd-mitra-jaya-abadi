@@ -52,9 +52,9 @@ class LayananForm
                     ->columnSpan(['default' => 1, 'xl' => 1])
                     ->schema([
                         Toggle::make('is_active')
-                            ->label('Status Aktif')
+                            ->label('Status')
                             ->default(true)
-                            ->helperText('Jika nonaktif, tidak akan tampil di publik.'),
+                            ->helperText('Jika aktif, layanan tampil di Beranda dan website publik.'),
 
                         TextInput::make('sort_order')
                             ->label('Urutan Tampil')

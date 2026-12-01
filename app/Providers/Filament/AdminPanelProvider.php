@@ -90,9 +90,6 @@ class AdminPanelProvider extends PanelProvider
                 fn (): HtmlString => new HtmlString(<<<'HTML'
                 <style>
                     /* Global compact scale across all components */
-                    :root {
-                        --topbar-height: 3.25rem;
-                    }
                     .fi-header-heading {
                         font-size: 1.25rem !important;
                         line-height: 1.3 !important;
@@ -141,6 +138,12 @@ class AdminPanelProvider extends PanelProvider
                     .fi-section-content {
                         padding: 0.875rem 1rem !important;
                     }
+                    .fi-wi-stats-overview .fi-section-content {
+                        padding: 0 !important;
+                    }
+                    .fi-wi-widget.fi-account-widget {
+                        grid-column: 1 / -1 !important;
+                    }
                     .fi-fo-field-label-content {
                         font-size: 0.78125rem !important;
                     }
@@ -161,6 +164,10 @@ class AdminPanelProvider extends PanelProvider
                     html.dark .fi-sidebar {
                         background-color: #18181b !important;
                         border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+                    }
+                    .fi-sidebar.fi-sidebar-open .fi-sidebar-nav {
+                        padding: 1.125rem 0.875rem !important;
+                        scrollbar-gutter: auto !important;
                     }
                     .fi-sidebar-nav-groups {
                         margin-inline: 0 !important;
@@ -251,7 +258,7 @@ class AdminPanelProvider extends PanelProvider
                     }
 
                     @media (min-width: 640px) and (max-width: 1279px) {
-                        .fi-main {
+                        .fi-main:has(.fi-ta) {
                             padding-inline: 0.875rem !important;
                         }
                         .fi-ta-header-cell,
@@ -331,31 +338,27 @@ class AdminPanelProvider extends PanelProvider
                         z-index: 25;
                     }
 
-                    /* Proportional desktop sidebar & spacious right content area */
+                    /* Proportional desktop/tablet/mobile content gutters */
+                    @media (max-width: 1023px) {
+                        .fi-main {
+                            padding-inline: 1rem !important;
+                        }
+                        .fi-sidebar.fi-sidebar-open {
+                            width: 16rem !important;
+                        }
+                    }
+
                     @media (min-width: 1024px) {
                         .fi-header-heading {
                             font-size: 1.375rem !important;
-                        }
-                        .fi-sidebar.fi-sidebar-open .fi-sidebar-nav {
-                            padding: 1.125rem 0.875rem !important;
                         }
                         .fi-main {
                             padding-inline: 1.5rem;
                         }
                     }
 
-                    /* Keep comfortable drawer width on mobile/tablet overlay */
-                    @media (max-width: 1023px) {
-                        .fi-sidebar.fi-sidebar-open {
-                            width: 16rem !important;
-                        }
-                    }
-
                     /* Mobile: compact 1 rectangular card per table row + ergonomic tap targets */
                     @media (max-width: 639px) {
-                        .fi-main {
-                            padding-inline: 0.75rem !important;
-                        }
                         .fi-ta-table-stacked-on-mobile > tbody {
                             display: flex !important;
                             flex-direction: column !important;

@@ -47,8 +47,9 @@ class PartnerForm
                             ->directory('partners'),
 
                         Toggle::make('is_active')
-                            ->label('Status Aktif')
-                            ->default(true),
+                            ->label('Status')
+                            ->default(true)
+                            ->helperText('Jika aktif, mitra tampil di Beranda dan halaman Tentang Kami.'),
                     ]),
             ]);
     }
