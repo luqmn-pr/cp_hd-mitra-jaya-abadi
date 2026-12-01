@@ -59,6 +59,7 @@ class AdminPanelLayoutTest extends TestCase
         $dashboard->assertStatus(200);
         $dashboard->assertSee('Konten Website');
         $dashboard->assertSee('Pengaturan');
+        $dashboard->assertSee('.fi-btn.fi-color-primary:not(.fi-outlined)', false);
         $dashboard->assertSee('select.fi-select-input', false);
         $dashboard->assertSee('filepond--drop-label', false);
         $dashboard->assertSee('fi-wi-stats-overview-stat-value', false);

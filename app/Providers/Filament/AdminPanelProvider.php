@@ -100,6 +100,21 @@ class AdminPanelProvider extends PanelProvider
                         padding-block: 0.375rem !important;
                         padding-inline: 0.75rem !important;
                     }
+                    .fi-btn.fi-color-primary:not(.fi-outlined) {
+                        --bg: #2B3990;
+                        --hover-bg: #1E2870;
+                        --dark-bg: #2B3990;
+                        --dark-hover-bg: #1E2870;
+                        --text: #ffffff;
+                        --dark-text: #ffffff;
+                        --hover-text: #ffffff;
+                        --dark-hover-text: #ffffff;
+                        background-color: #2B3990 !important;
+                        color: #ffffff !important;
+                    }
+                    .fi-btn.fi-color-primary:not(.fi-outlined):hover {
+                        background-color: #1E2870 !important;
+                    }
                     .fi-badge {
                         font-size: 0.6875rem !important;
                         padding-block: 0.125rem !important;
@@ -340,12 +355,21 @@ class AdminPanelProvider extends PanelProvider
                             background: rgba(148, 163, 184, 0.04) !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr:has(.fi-ta-selection-cell) {
-                            padding-inline-end: 2.375rem !important;
+                            padding-inline-end: 2.75rem !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-selection-cell {
-                            top: 0.875rem !important;
-                            inset-inline-end: 0.75rem !important;
+                            top: 50% !important;
+                            transform: translateY(-50%) !important;
+                            inset-inline-end: 0.875rem !important;
+                            width: auto !important;
                             padding: 0 !important;
+                            display: flex !important;
+                            align-items: center !important;
+                        }
+                        .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-selection-cell .fi-ta-record-checkbox {
+                            width: 1rem !important;
+                            height: 1rem !important;
+                            flex-shrink: 0 !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell:not(.fi-ta-selection-cell) {
                             width: auto !important;
@@ -400,6 +424,8 @@ class AdminPanelProvider extends PanelProvider
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell > .fi-ta-cell-content {
                             font-size: 0.75rem !important;
                             line-height: 1.4 !important;
+                            min-width: 0 !important;
+                            overflow-wrap: anywhere !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell .fi-ta-text,
                         .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell .fi-ta-icon {
