@@ -249,11 +249,21 @@ class AdminPanelProvider extends PanelProvider
                         .fi-ta-cell:not(.fi-ta-selection-cell) {
                             padding-inline: 0.25rem !important;
                         }
-                        .fi-ta-cell-service-name .fi-badge {
+                        .fi-ta-cell:has(.fi-badge) .fi-badge {
+                            max-width: 7.75rem;
+                        }
+                        .fi-ta-cell:has(.fi-badge) .fi-badge,
+                        .fi-ta-cell:has(.fi-badge) .fi-badge * {
                             white-space: normal !important;
                             text-align: center;
                             line-height: 1.2 !important;
-                            max-width: 8rem;
+                        }
+                    }
+
+                    @media (min-width: 640px) {
+                        .fi-ta-header-cell:last-child,
+                        .fi-ta-cell:last-child:not(.fi-ta-selection-cell) {
+                            padding-inline-end: 1.25rem !important;
                         }
                     }
 
