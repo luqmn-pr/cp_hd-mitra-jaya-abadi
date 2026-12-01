@@ -14,10 +14,10 @@ class PartnerForm
     public static function configure(Schema $schema): Schema
     {
         return $schema
-            ->columns(['default' => 1, 'lg' => 3])
+            ->columns(['default' => 1, 'lg' => 1, 'xl' => 3])
             ->components([
                 Section::make('Informasi Mitra & Klien')
-                    ->columnSpan(['default' => 1, 'lg' => 2])
+                    ->columnSpan(['default' => 1, 'xl' => 2])
                     ->schema([
                         TextInput::make('name')
                             ->label('Nama Klien / Mitra')
@@ -37,7 +37,7 @@ class PartnerForm
                     ]),
 
                 Section::make('Logo & Status')
-                    ->columnSpan(['default' => 1, 'lg' => 1])
+                    ->columnSpan(['default' => 1, 'xl' => 1])
                     ->schema([
                         FileUpload::make('logo')
                             ->label('Logo Mitra (PNG Transparan disarankan)')

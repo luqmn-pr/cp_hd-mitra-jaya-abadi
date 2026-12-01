@@ -15,11 +15,11 @@ class HomepageSectionForm
     public static function configure(Schema $schema): Schema
     {
         return $schema
-            ->columns(['default' => 1, 'lg' => 3])
+            ->columns(['default' => 1, 'lg' => 1, 'xl' => 3])
             ->components([
                 Section::make('Konten Bagian Beranda & Halaman Layanan')
                     ->description('Setiap section terhubung langsung dengan judul, subjudul, deskripsi, dan tombol CTA pada tampilan website publik.')
-                    ->columnSpan(['default' => 1, 'lg' => 2])
+                    ->columnSpan(['default' => 1, 'xl' => 2])
                     ->schema([
                         Grid::make(['default' => 1, 'md' => 2])->schema([
                             Select::make('section_key')
@@ -56,7 +56,7 @@ class HomepageSectionForm
                     ]),
 
                 Section::make('Tombol CTA & Media')
-                    ->columnSpan(['default' => 1, 'lg' => 1])
+                    ->columnSpan(['default' => 1, 'xl' => 1])
                     ->schema([
                         TextInput::make('button_label')
                             ->label('Teks Tombol CTA')

@@ -14,6 +14,7 @@ class LayanansTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->columns([
                 ImageColumn::make('thumbnail')
                     ->label('Thumbnail')
@@ -26,11 +27,13 @@ class LayanansTable
                     ->label('Nama Layanan')
                     ->searchable()
                     ->sortable()
-                    ->weight('bold'),
+                    ->weight('bold')
+                    ->wrap(),
 
                 TextColumn::make('slug')
                     ->label('Slug')
                     ->color('gray')
+                    ->wrap()
                     ->copyable(),
 
                 TextColumn::make('portfolios_count')
@@ -38,6 +41,7 @@ class LayanansTable
                     ->label('Portofolio')
                     ->badge()
                     ->color('success')
+                    ->wrapHeader()
                     ->alignCenter(),
 
                 TextColumn::make('features_count')
@@ -50,6 +54,7 @@ class LayanansTable
                 TextColumn::make('sort_order')
                     ->label('Urutan')
                     ->sortable()
+                    ->wrapHeader()
                     ->alignCenter(),
 
                 TextColumn::make('updated_at')

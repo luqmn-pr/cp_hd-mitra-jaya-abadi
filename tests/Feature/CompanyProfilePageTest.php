@@ -310,7 +310,8 @@ class CompanyProfilePageTest extends TestCase
         ] as $editRoute) {
             $response = $this->actingAs($user)->get($editRoute);
             $response->assertStatus(200);
-            $response->assertSee('--cols-lg: repeat(3, minmax(0, 1fr))', false);
+            $response->assertSee('--cols-lg: repeat(1, minmax(0, 1fr))', false);
+            $response->assertSee('--cols-xl: repeat(3, minmax(0, 1fr))', false);
         }
     }
 

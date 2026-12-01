@@ -20,6 +20,15 @@ class DashboardStatsOverview extends StatsOverviewWidget
 
     protected static ?bool $isLazyLoaded = false;
 
+    protected function getColumns(): int|array|null
+    {
+        return [
+            'default' => 1,
+            '@md' => 2,
+            '@5xl' => 4,
+        ];
+    }
+
     protected function getStats(): array
     {
         $activeServices = Layanan::where('is_active', true)->count();

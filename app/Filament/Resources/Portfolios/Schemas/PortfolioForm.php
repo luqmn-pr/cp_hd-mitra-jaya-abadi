@@ -20,10 +20,10 @@ class PortfolioForm
     public static function configure(Schema $schema): Schema
     {
         return $schema
-            ->columns(['default' => 1, 'lg' => 3])
+            ->columns(['default' => 1, 'lg' => 1, 'xl' => 3])
             ->components([
                 Section::make('Rincian Proyek')
-                    ->columnSpan(['default' => 1, 'lg' => 2])
+                    ->columnSpan(['default' => 1, 'xl' => 2])
                     ->schema([
                         Grid::make(['default' => 1, 'md' => 2])->schema([
                             TextInput::make('title')
@@ -87,7 +87,7 @@ class PortfolioForm
                     ]),
 
                 Section::make('Publikasi & Media')
-                    ->columnSpan(['default' => 1, 'lg' => 1])
+                    ->columnSpan(['default' => 1, 'xl' => 1])
                     ->schema([
                         FileUpload::make('cover_image')
                             ->label('Foto Sampul Utama')
@@ -104,6 +104,7 @@ class PortfolioForm
                                 'draft' => 'Non Aktif',
                             ])
                             ->default('published')
+                            ->native(false)
                             ->required()
                             ->helperText('Jika Aktif, portofolio tampil di Beranda, halaman Portofolio, dan Detail Layanan.'),
 
@@ -115,12 +116,18 @@ class PortfolioForm
                             ->label('Waktu Publikasi')
                             ->default(now()),
 
-                        TextInput::make('meta_title')
-                            ->label('Meta Title (SEO)'),
+                        Section::make('SEO (Opsional)')
+                            ->compact()
+                            ->collapsible()
+                            ->collapsed()
+                            ->schema([
+                                TextInput::make('meta_title')
+                                    ->label('Meta Title (SEO)'),
 
-                        Textarea::make('meta_description')
-                            ->label('Meta Description (SEO)')
-                            ->rows(2),
+                                Textarea::make('meta_description')
+                                    ->label('Meta Description (SEO)')
+                                    ->rows(2),
+                            ]),
                     ]),
             ]);
     }

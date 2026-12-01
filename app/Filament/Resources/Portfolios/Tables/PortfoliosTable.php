@@ -16,6 +16,7 @@ class PortfoliosTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->columns([
                 ImageColumn::make('cover_image')
                     ->label('Sampul')
@@ -28,17 +29,22 @@ class PortfoliosTable
                     ->searchable()
                     ->sortable()
                     ->weight('bold')
-                    ->limit(35),
+                    ->wrap()
+                    ->limit(40)
+                    ->tooltip(fn ($record): string => $record->title),
 
                 TextColumn::make('service.name')
                     ->label('Layanan')
                     ->badge()
+                    ->wrap()
+                    ->wrapHeader()
                     ->sortable(),
 
                 TextColumn::make('client_name')
                     ->label('Klien')
                     ->searchable()
                     ->sortable()
+                    ->wrap()
                     ->limit(28)
                     ->tooltip(fn ($record): ?string => $record->client_name)
                     ->color('gray'),
@@ -54,6 +60,7 @@ class PortfoliosTable
                 TextColumn::make('project_date')
                     ->label('Waktu Proyek')
                     ->date('M Y')
+                    ->wrapHeader()
                     ->alignCenter()
                     ->sortable(),
             ])

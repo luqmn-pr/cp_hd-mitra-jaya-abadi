@@ -13,10 +13,12 @@ class HomepageSectionsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->columns([
                 TextColumn::make('section_key')
                     ->label('Bagian Halaman')
                     ->badge()
+                    ->wrapHeader()
                     ->alignCenter()
                     ->formatStateUsing(fn (string $state): string => match ($state) {
                         'hero' => 'Hero Beranda',
@@ -34,15 +36,21 @@ class HomepageSectionsTable
                     ->label('Judul Bagian')
                     ->searchable()
                     ->weight('bold')
-                    ->limit(40),
+                    ->wrap()
+                    ->limit(60)
+                    ->tooltip(fn ($record): string => $record->title),
 
                 TextColumn::make('subtitle')
                     ->label('Subtitle / Tag')
                     ->color('gray')
-                    ->limit(30),
+                    ->wrap()
+                    ->limit(45)
+                    ->tooltip(fn ($record): ?string => $record->subtitle),
 
                 TextColumn::make('button_label')
                     ->label('Tombol')
+                    ->wrap()
+                    ->limit(25)
                     ->placeholder('-'),
             ])
             ->defaultSort('sort_order', 'asc')

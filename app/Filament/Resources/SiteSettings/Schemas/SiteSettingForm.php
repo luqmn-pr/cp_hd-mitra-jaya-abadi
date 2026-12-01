@@ -15,10 +15,10 @@ class SiteSettingForm
     public static function configure(Schema $schema): Schema
     {
         return $schema
-            ->columns(['default' => 1, 'lg' => 3])
+            ->columns(['default' => 1, 'lg' => 1, 'xl' => 3])
             ->components([
                 Section::make('Identitas & Legalitas Perusahaan')
-                    ->columnSpan(['default' => 1, 'lg' => 2])
+                    ->columnSpan(['default' => 1, 'xl' => 2])
                     ->schema([
                         Grid::make(['default' => 1, 'md' => 2])->schema([
                             TextInput::make('company_name')
@@ -41,30 +41,31 @@ class SiteSettingForm
                                 ->default('Direktur'),
                         ]),
 
-                        Grid::make(['default' => 1, 'md' => 3])->schema([
+                        Grid::make(['default' => 1, 'md' => 2])->schema([
                             TextInput::make('nib')
                                 ->label('Nomor Induk Berusaha (NIB)')
                                 ->placeholder('2008210031124'),
-
-                            TextInput::make('notary_deed')
-                                ->label('Akta Pendirian Notaris')
-                                ->placeholder('Tina Martina, S.H., M.KN.'),
 
                             TextInput::make('established_date')
                                 ->label('Waktu Pendirian')
                                 ->placeholder('Agustus 2021'),
                         ]),
 
+                        TextInput::make('notary_deed')
+                            ->label('Akta Pendirian Notaris')
+                            ->placeholder('Tina Martina, S.H., M.KN.'),
+
                         Grid::make(['default' => 1, 'md' => 2])->schema([
                             TextInput::make('email')
                                 ->label('Email Kontak')
                                 ->email()
-                                ->required(),
+                                ->required()
+                                ->helperText('Ditampilkan pada bagian kontak dan footer website.'),
 
                             TextInput::make('whatsapp')
                                 ->label('Nomor WhatsApp')
                                 ->placeholder('081220005260')
-                                ->helperText('Otomatis dipakai pada seluruh tombol CTA WhatsApp di header, beranda, layanan, dan portofolio.'),
+                                ->helperText('Dipakai otomatis pada seluruh tombol CTA WhatsApp.'),
                         ]),
 
                         Grid::make(['default' => 1, 'md' => 2])->schema([
@@ -102,7 +103,7 @@ class SiteSettingForm
                     ]),
 
                 Section::make('Logo & Favicon')
-                    ->columnSpan(['default' => 1, 'lg' => 1])
+                    ->columnSpan(['default' => 1, 'xl' => 1])
                     ->schema([
                         FileUpload::make('logo')
                             ->label('Logo Utama Website')

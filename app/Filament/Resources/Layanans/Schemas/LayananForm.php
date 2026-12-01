@@ -16,10 +16,10 @@ class LayananForm
     public static function configure(Schema $schema): Schema
     {
         return $schema
-            ->columns(['default' => 1, 'lg' => 3])
+            ->columns(['default' => 1, 'lg' => 1, 'xl' => 3])
             ->components([
                 Section::make('Informasi Utama')
-                    ->columnSpan(['default' => 1, 'lg' => 2])
+                    ->columnSpan(['default' => 1, 'xl' => 2])
                     ->schema([
                         Grid::make(['default' => 1, 'md' => 2])->schema([
                             TextInput::make('name')
@@ -49,7 +49,7 @@ class LayananForm
                     ]),
 
                 Section::make('Pengaturan & Media')
-                    ->columnSpan(['default' => 1, 'lg' => 1])
+                    ->columnSpan(['default' => 1, 'xl' => 1])
                     ->schema([
                         Toggle::make('is_active')
                             ->label('Status Aktif')

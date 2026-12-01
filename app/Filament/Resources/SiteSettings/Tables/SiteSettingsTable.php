@@ -12,6 +12,7 @@ class SiteSettingsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->columns([
                 ImageColumn::make('logo')
                     ->label('Logo')
@@ -21,10 +22,12 @@ class SiteSettingsTable
 
                 TextColumn::make('company_name')
                     ->label('Nama Perusahaan')
-                    ->weight('bold'),
+                    ->weight('bold')
+                    ->wrap(),
 
                 TextColumn::make('email')
-                    ->label('Email'),
+                    ->label('Email')
+                    ->wrap(),
 
                 TextColumn::make('whatsapp')
                     ->label('WhatsApp')
@@ -37,6 +40,7 @@ class SiteSettingsTable
                 TextColumn::make('updated_at')
                     ->label('Terakhir Diperbarui')
                     ->dateTime('d M Y H:i')
+                    ->wrapHeader()
                     ->alignCenter(),
             ])
             ->recordActionsColumnLabel('Aksi')

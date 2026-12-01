@@ -15,6 +15,7 @@ class PartnersTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->columns([
                 ImageColumn::make('logo')
                     ->label('Logo')
@@ -26,11 +27,15 @@ class PartnersTable
                     ->label('Nama Mitra / Klien')
                     ->searchable()
                     ->sortable()
-                    ->weight('bold'),
+                    ->weight('bold')
+                    ->wrap(),
 
                 TextColumn::make('website_url')
                     ->label('Website')
                     ->color('brand')
+                    ->wrap()
+                    ->limit(35)
+                    ->tooltip(fn ($record): ?string => $record->website_url)
                     ->openUrlInNewTab(),
 
                 IconColumn::make('is_active')
