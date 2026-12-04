@@ -46,6 +46,21 @@ class CompanyProfilePageTest extends TestCase
         $response->assertSee('id="partners-carousel"', false);
     }
 
+    public function test_homepage_renders_clean_empty_state_when_portfolios_and_partners_are_empty(): void
+    {
+        Portfolio::query()->delete();
+        Partner::query()->delete();
+
+        $response = $this->get(route('home'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Portofolio Perusahaan');
+        $response->assertSee('Dokumentasi Portofolio Segera Hadir');
+        $response->assertDontSee('0 Proyek');
+        $response->assertDontSee('id="portfolio-grid"', false);
+        $response->assertDontSee('id="partners-carousel"', false);
+    }
+
     public function test_about_page_is_accessible(): void
     {
         $response = $this->get(route('about'));

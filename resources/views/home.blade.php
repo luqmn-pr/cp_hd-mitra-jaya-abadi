@@ -337,49 +337,62 @@
                     {{ $portfolioSection?->description ?: 'Bukti nyata pengalaman dan komitmen kami dalam menghadirkan produk, layanan, dan solusi terintegrasi untuk mendukung kebutuhan perguruan tinggi dan berbagai institusi.' }}
                 </p>
             </div>
-            <div class="flex items-center gap-3 shrink-0 self-start md:self-end">
-                <a href="{{ $portfolioSection?->button_url ?: route('portfolio') }}" class="btn-outline text-xs sm:text-sm px-4 sm:px-5 py-2.5 shrink-0">
-                    <span>{{ $portfolioSection?->button_label ?: 'Lihat Seluruh Arsip' }} ({{ $allPortfolios->count() }} Proyek)</span>
-                    <span>→</span>
-                </a>
+            @if($allPortfolios->isNotEmpty())
+                <div class="flex items-center gap-3 shrink-0 self-start md:self-end">
+                    <a href="{{ $portfolioSection?->button_url ?: route('portfolio') }}" class="btn-outline text-xs sm:text-sm px-4 sm:px-5 py-2.5 shrink-0">
+                        <span>{{ $portfolioSection?->button_label ?: 'Lihat Seluruh Arsip' }} ({{ $allPortfolios->count() }} Proyek)</span>
+                        <span>→</span>
+                    </a>
 
-                <!-- Carousel Controls (Arrows + Counter, Tablet/Desktop only) -->
-                <div id="portfolio-carousel-controls" class="hidden sm:flex items-center gap-2 pl-3 border-l border-slate-200">
-                    <button type="button" 
-                            id="portfolio-prev-btn" 
-                            class="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-slate-50 hover:border-[#2B3990] text-slate-700 hover:text-[#2B3990] flex items-center justify-center transition-all shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed"
-                            aria-label="Halaman Portofolio Sebelumnya">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
-                    </button>
-                    <span id="portfolio-page-counter" class="text-xs font-semibold text-slate-600 font-mono min-w-[3.5rem] text-center">01 / 04</span>
-                    <button type="button" 
-                            id="portfolio-next-btn" 
-                            class="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-slate-50 hover:border-[#2B3990] text-slate-700 hover:text-[#2B3990] flex items-center justify-center transition-all shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed"
-                            aria-label="Halaman Portofolio Berikutnya">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
-                    </button>
+                    <!-- Carousel Controls (Arrows + Counter, Tablet/Desktop only) -->
+                    <div id="portfolio-carousel-controls" class="hidden sm:flex items-center gap-2 pl-3 border-l border-slate-200">
+                        <button type="button" 
+                                id="portfolio-prev-btn" 
+                                class="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-slate-50 hover:border-[#2B3990] text-slate-700 hover:text-[#2B3990] flex items-center justify-center transition-all shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed"
+                                aria-label="Halaman Portofolio Sebelumnya">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <span id="portfolio-page-counter" class="text-xs font-semibold text-slate-600 font-mono min-w-[3.5rem] text-center">01 / 04</span>
+                        <button type="button" 
+                                id="portfolio-next-btn" 
+                                class="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-slate-50 hover:border-[#2B3990] text-slate-700 hover:text-[#2B3990] flex items-center justify-center transition-all shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed"
+                                aria-label="Halaman Portofolio Berikutnya">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
                 </div>
+            @endif
+        </div>
+
+        @if($allPortfolios->isEmpty())
+            <div class="text-center py-12 sm:py-16 bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] px-6 max-w-xl mx-auto">
+                <div class="w-12 h-12 rounded-full bg-white shadow-2xs flex items-center justify-center text-[#2B3990] mx-auto mb-3.5 border border-[#E2E8F0]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0F172A]">Dokumentasi Portofolio Segera Hadir</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    Saat ini kami sedang menyiapkan dokumentasi proyek terbaru untuk ditampilkan di halaman ini.
+                </p>
             </div>
-        </div>
-
-        <!-- Filter Buttons (Vanilla JS Filter - Driven by Admin Layanan) -->
-        <div class="flex flex-wrap items-center gap-2 mb-10 pb-4 border-b border-[#E2E8F0]" role="tablist">
-            <button type="button" 
-                    data-filter="all" 
-                    class="portfolio-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-[#2B3990] text-white shadow-2xs">
-                Semua Kategori ({{ $allPortfolios->count() }})
-            </button>
-            @foreach($services as $service)
+        @else
+            <!-- Filter Buttons (Vanilla JS Filter - Driven by Admin Layanan) -->
+            <div class="flex flex-wrap items-center gap-2 mb-10 pb-4 border-b border-[#E2E8F0]" role="tablist">
                 <button type="button" 
-                        data-filter="{{ $service->slug }}" 
-                        class="portfolio-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-[#334155] border border-slate-200 hover:border-[#2B3990] hover:text-[#2B3990]">
-                    {{ $service->name }}
+                        data-filter="all" 
+                        class="portfolio-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-[#2B3990] text-white shadow-2xs">
+                    Semua Kategori ({{ $allPortfolios->count() }})
                 </button>
-            @endforeach
-        </div>
+                @foreach($services as $service)
+                    <button type="button" 
+                            data-filter="{{ $service->slug }}" 
+                            class="portfolio-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 bg-white text-[#334155] border border-slate-200 hover:border-[#2B3990] hover:text-[#2B3990]">
+                        {{ $service->name }}
+                    </button>
+                @endforeach
+            </div>
 
-        <!-- Portfolio Cards Grid (Tablet/Desktop) -->
-        <div id="portfolio-grid" class="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Portfolio Cards Grid (Tablet/Desktop) -->
+            <div id="portfolio-grid" class="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach($allPortfolios as $item)
                 @php
                     $categorySlug = $item->service?->slug ?? 'umum';
@@ -455,8 +468,9 @@
                  class="flex overflow-x-auto snap-x snap-mandatory gap-4 pt-1 pb-2 -mx-6 px-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden items-stretch"></div>
         </div>
 
-        <!-- Bottom Pagination Dots Indicator (Tablet/Desktop only) -->
-        <div id="portfolio-pagination" class="mt-10 hidden sm:flex items-center justify-center gap-2"></div>
+            <!-- Bottom Pagination Dots Indicator (Tablet/Desktop only) -->
+            <div id="portfolio-pagination" class="mt-10 hidden sm:flex items-center justify-center gap-2"></div>
+        @endif
 
     </div>
 </section>
