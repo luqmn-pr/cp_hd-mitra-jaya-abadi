@@ -36,6 +36,14 @@ class CompanyProfilePageTest extends TestCase
         $response->assertSee('images/logo-icon.svg');
         $response->assertSee('Percetakan');
         $response->assertSee('Konveksi');
+        $response->assertSee('hidden lg:block lg:col-span-6', false);
+        $response->assertSee('id="services-carousel"', false);
+        $response->assertSee('id="services-carousel-controls"', false);
+        $response->assertSee('id="portfolio-mobile-carousels"', false);
+        $response->assertSee('id="portfolio-mobile-track-1"', false);
+        $response->assertSee('id="portfolio-mobile-track-2"', false);
+        $response->assertDontSee('id="portfolio-mobile-controls-1"', false);
+        $response->assertSee('id="partners-carousel"', false);
     }
 
     public function test_about_page_is_accessible(): void

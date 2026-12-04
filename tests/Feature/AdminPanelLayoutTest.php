@@ -66,6 +66,7 @@ class AdminPanelLayoutTest extends TestCase
         $dashboard->assertSee('.fi-wi-stats-overview .fi-section-content', false);
         $dashboard->assertSee('.fi-wi-widget.fi-account-widget', false);
         $dashboard->assertSee('.fi-main:has(.fi-ta)', false);
+        $dashboard->assertSee('flex: 1 1 calc(100% - 3.25rem) !important;', false);
         $dashboard->assertSee('fi-sc-actions.fi-sticky', false);
         $dashboard->assertSee('text-overflow: ellipsis', false);
 

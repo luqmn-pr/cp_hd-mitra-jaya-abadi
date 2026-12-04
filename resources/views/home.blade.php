@@ -128,7 +128,7 @@
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
 
             <!-- Left: Asymmetric Photo Collage (Flush Bounding Box 340-360px matching Hero) -->
-            <div class="lg:col-span-6">
+            <div class="hidden lg:block lg:col-span-6">
                 @if(! empty($aboutSection?->image))
                     <div class="h-[290px] sm:h-[320px] lg:h-[340px] xl:h-[360px] rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 bg-slate-100">
                         <img src="{{ Storage::url($aboutSection->image) }}" 
@@ -253,11 +253,12 @@
             </p>
         </div>
 
-        <!-- Services Visual Grid (All Active Services Driven by Admin) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+        <!-- Services Visual Grid (Mobile-only horizontal carousel, Grid on sm/lg+) -->
+        <div id="services-carousel"
+             class="flex overflow-x-auto snap-x snap-mandatory gap-4 pt-1 pb-2 -mx-6 px-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:pt-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5 lg:gap-6 items-stretch">
             @foreach($services as $service)
                 <a href="{{ route('service.detail', $service->slug) }}"
-                   class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-[#2B3990] shadow-2xs hover:shadow-xl hover:shadow-[#2B3990]/5 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group block">
+                   class="service-carousel-card shrink-0 w-[84%] snap-start scroll-ml-6 sm:w-auto sm:shrink bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-[#2B3990] shadow-2xs hover:shadow-xl hover:shadow-[#2B3990]/5 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
                     <div>
                         <!-- Photo Header -->
                         <div class="aspect-[16/10] {{ $service->slug === 'sistem-informasi' ? 'bg-slate-900' : 'bg-slate-100' }} overflow-hidden relative">
@@ -286,6 +287,36 @@
             @endforeach
         </div>
 
+        @if($services->count() > 1)
+            <!-- Mobile-Only Carousel Controls (Dots + Prev/Next) -->
+            <div id="services-carousel-controls" class="mt-4 flex items-center justify-between gap-4 sm:hidden">
+                <div id="services-carousel-dots" class="flex items-center gap-1.5" aria-label="Indikator Layanan">
+                    @foreach($services as $index => $service)
+                        <button type="button"
+                                data-service-index="{{ $index }}"
+                                aria-label="Layanan {{ $index + 1 }}: {{ $service->name }}"
+                                class="service-carousel-dot transition-all duration-300 h-2 rounded-full {{ $index === 0 ? 'w-7 bg-[#2B3990]' : 'w-2 bg-slate-300' }}">
+                        </button>
+                    @endforeach
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button"
+                            id="services-prev-btn"
+                            class="w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-700 hover:border-[#2B3990] hover:text-[#2B3990] flex items-center justify-center transition-all shadow-2xs disabled:opacity-35 disabled:cursor-not-allowed"
+                            aria-label="Layanan Sebelumnya">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button type="button"
+                            id="services-next-btn"
+                            class="w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-700 hover:border-[#2B3990] hover:text-[#2B3990] flex items-center justify-center transition-all shadow-2xs disabled:opacity-35 disabled:cursor-not-allowed"
+                            aria-label="Layanan Berikutnya">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        @endif
+
     </div>
 </section>
 
@@ -312,8 +343,8 @@
                     <span>→</span>
                 </a>
 
-                <!-- Carousel Controls (Arrows + Counter) -->
-                <div id="portfolio-carousel-controls" class="flex items-center gap-2 pl-3 border-l border-slate-200">
+                <!-- Carousel Controls (Arrows + Counter, Tablet/Desktop only) -->
+                <div id="portfolio-carousel-controls" class="hidden sm:flex items-center gap-2 pl-3 border-l border-slate-200">
                     <button type="button" 
                             id="portfolio-prev-btn" 
                             class="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-slate-50 hover:border-[#2B3990] text-slate-700 hover:text-[#2B3990] flex items-center justify-center transition-all shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed"
@@ -347,8 +378,8 @@
             @endforeach
         </div>
 
-        <!-- Portfolio Cards Grid -->
-        <div id="portfolio-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Portfolio Cards Grid (Tablet/Desktop) -->
+        <div id="portfolio-grid" class="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach($allPortfolios as $item)
                 @php
                     $categorySlug = $item->service?->slug ?? 'umum';
@@ -362,7 +393,7 @@
                     $imageUrl = $item->cover_image ? Storage::url($item->cover_image) : $fallbackImage;
                 @endphp
 
-                <div class="portfolio-item-card bg-white rounded-2xl overflow-hidden border border-[#E2E8F0] hover:border-[#2B3990] transition-all duration-200 shadow-2xs hover:shadow-md flex flex-col group"
+                <div class="portfolio-item-card shrink-0 w-[84%] snap-start scroll-ml-6 sm:w-auto sm:shrink bg-white rounded-2xl overflow-hidden border border-[#E2E8F0] hover:border-[#2B3990] transition-all duration-200 shadow-2xs hover:shadow-md flex flex-col group"
                      data-category="{{ $categorySlug }}">
                     
                     <!-- Cover Image -->
@@ -415,8 +446,17 @@
             @endforeach
         </div>
 
-        <!-- Bottom Pagination Dots Indicator -->
-        <div id="portfolio-pagination" class="mt-10 flex items-center justify-center gap-2"></div>
+        <!-- Mobile-Only 2-Row Portfolio Carousels -->
+        <div id="portfolio-mobile-carousels" class="space-y-6 sm:hidden">
+            <div id="portfolio-mobile-track-1"
+                 class="flex overflow-x-auto snap-x snap-mandatory gap-4 pt-1 pb-2 -mx-6 px-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden items-stretch"></div>
+
+            <div id="portfolio-mobile-track-2"
+                 class="flex overflow-x-auto snap-x snap-mandatory gap-4 pt-1 pb-2 -mx-6 px-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden items-stretch"></div>
+        </div>
+
+        <!-- Bottom Pagination Dots Indicator (Tablet/Desktop only) -->
+        <div id="portfolio-pagination" class="mt-10 hidden sm:flex items-center justify-center gap-2"></div>
 
     </div>
 </section>
@@ -437,9 +477,10 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
+        <div id="partners-carousel"
+             class="grid grid-flow-col grid-rows-2 auto-cols-[46%] overflow-x-auto snap-x snap-mandatory gap-3.5 pt-1 pb-2 -mx-6 px-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:pt-0 sm:pb-0 sm:overflow-visible sm:grid-flow-row sm:grid-rows-none sm:grid-cols-3 lg:grid-cols-6 sm:gap-4">
             @foreach($partners->take(18) as $partner)
-                <div class="bg-[#F8FAFC] rounded-xl p-3.5 sm:p-4 border border-[#E2E8F0] flex flex-col items-center justify-center text-center transition-colors shadow-2xs hover:border-[#2B3990]">
+                <div class="snap-start scroll-ml-6 bg-[#F8FAFC] rounded-xl p-3.5 sm:p-4 border border-[#E2E8F0] flex flex-col items-center justify-center text-center transition-colors shadow-2xs hover:border-[#2B3990]">
                     @if($partner->logo)
                         <img src="{{ Storage::url($partner->logo) }}" 
                              alt="{{ $partner->name }}" 
@@ -616,21 +657,156 @@
 </section>
 
 {{-- ==========================================
-     Vanilla JS: 6-Item Carousel & Dynamic Category Filtering
+     Vanilla JS: Carousels & Dynamic Category Filtering
      ========================================== --}}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        const MOBILE_BREAKPOINT = 640;
+
+        function createSnapCarousel({ track, dotsContainer, prevBtn, nextBtn, controlsContainer = null, dotLabelPrefix = 'Slide' }) {
+            if (!track) {
+                return null;
+            }
+
+            let cards = [];
+            let dots = [];
+            let activeIndex = 0;
+            let scrollTicking = false;
+
+            function getActiveDotWidthClass() {
+                return cards.length > 6 ? 'w-5' : 'w-7';
+            }
+
+            function getInactiveDotWidthClass() {
+                return cards.length > 6 ? 'w-1.5' : 'w-2';
+            }
+
+            function updateControls(index) {
+                activeIndex = Math.max(0, Math.min(Math.max(0, cards.length - 1), index));
+                const activeWidth = getActiveDotWidthClass();
+                const inactiveWidth = getInactiveDotWidthClass();
+
+                dots.forEach((dot, i) => {
+                    const isActive = i === activeIndex;
+                    dot.classList.remove('w-7', 'w-5', 'w-2', 'w-1.5', 'bg-[#2B3990]', 'bg-slate-300');
+                    dot.classList.add(isActive ? activeWidth : inactiveWidth, isActive ? 'bg-[#2B3990]' : 'bg-slate-300');
+                });
+
+                if (prevBtn) {
+                    prevBtn.disabled = activeIndex === 0 || cards.length <= 1;
+                }
+                if (nextBtn) {
+                    nextBtn.disabled = activeIndex >= cards.length - 1 || cards.length <= 1;
+                }
+                if (controlsContainer) {
+                    controlsContainer.style.display = cards.length > 1 ? 'flex' : 'none';
+                }
+            }
+
+            function scrollToIndex(index) {
+                const targetIndex = Math.max(0, Math.min(cards.length - 1, index));
+                const targetCard = cards[targetIndex];
+                if (!targetCard) {
+                    return;
+                }
+
+                const trackPaddingLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+                track.scrollTo({
+                    left: Math.max(0, targetCard.offsetLeft - track.offsetLeft - trackPaddingLeft),
+                    behavior: 'smooth',
+                });
+                updateControls(targetIndex);
+            }
+
+            function syncDots(newCards) {
+                cards = newCards;
+                if (!dotsContainer) {
+                    updateControls(0);
+                    return;
+                }
+
+                const existingDots = Array.from(dotsContainer.children);
+                if (existingDots.length !== cards.length) {
+                    dotsContainer.innerHTML = '';
+                    const inactiveWidth = getInactiveDotWidthClass();
+                    cards.forEach((_, i) => {
+                        const dot = document.createElement('button');
+                        dot.type = 'button';
+                        dot.setAttribute('aria-label', `${dotLabelPrefix} ${i + 1}`);
+                        dot.className = `transition-all duration-300 h-2 rounded-full ${inactiveWidth} bg-slate-300`;
+                        dotsContainer.appendChild(dot);
+                    });
+                }
+
+                dots = Array.from(dotsContainer.children);
+                dots.forEach((dot, i) => {
+                    dot.onclick = () => scrollToIndex(i);
+                });
+
+                updateControls(0);
+            }
+
+            track.addEventListener('scroll', function() {
+                if (scrollTicking || cards.length <= 1) {
+                    return;
+                }
+                scrollTicking = true;
+                window.requestAnimationFrame(() => {
+                    const trackPaddingLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+                    const currentLeft = track.scrollLeft + track.offsetLeft + trackPaddingLeft;
+                    let nearestIndex = 0;
+                    let smallestDiff = Infinity;
+
+                    cards.forEach((card, i) => {
+                        const diff = Math.abs(card.offsetLeft - currentLeft);
+                        if (diff < smallestDiff) {
+                            smallestDiff = diff;
+                            nearestIndex = i;
+                        }
+                    });
+
+                    updateControls(nearestIndex);
+                    scrollTicking = false;
+                });
+            }, { passive: true });
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => scrollToIndex(activeIndex - 1));
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => scrollToIndex(activeIndex + 1));
+            }
+
+            return {
+                setCards(newCards, resetScroll = false) {
+                    if (resetScroll) {
+                        track.scrollLeft = 0;
+                    }
+                    syncDots(newCards);
+                },
+            };
+        }
+
         const filterBtns = document.querySelectorAll('.portfolio-filter-btn');
+        const portfolioGrid = document.getElementById('portfolio-grid');
         const allCards = Array.from(document.querySelectorAll('.portfolio-item-card'));
+        allCards.forEach((card, index) => {
+            card.dataset.originalIndex = String(index);
+        });
+
         const prevBtn = document.getElementById('portfolio-prev-btn');
         const nextBtn = document.getElementById('portfolio-next-btn');
         const paginationContainer = document.getElementById('portfolio-pagination');
         const pageCounter = document.getElementById('portfolio-page-counter');
         const carouselControls = document.getElementById('portfolio-carousel-controls');
 
+        const mobileTrack1 = document.getElementById('portfolio-mobile-track-1');
+        const mobileTrack2 = document.getElementById('portfolio-mobile-track-2');
+
         const ITEMS_PER_PAGE = 6;
         let currentFilter = 'all';
         let currentPage = 0;
+        let lastIsMobile = null;
 
         function getFilteredCards() {
             if (currentFilter === 'all') {
@@ -639,8 +815,47 @@
             return allCards.filter(card => card.getAttribute('data-category') === currentFilter);
         }
 
-        function renderPage() {
-            const filtered = getFilteredCards();
+        function renderMobileCarousels(filtered) {
+            if (!mobileTrack1 || !mobileTrack2) {
+                return;
+            }
+
+            allCards.forEach(card => {
+                card.style.display = 'none';
+                if (portfolioGrid && card.parentElement !== portfolioGrid) {
+                    portfolioGrid.appendChild(card);
+                }
+            });
+
+            let row1Count = 0;
+            let row2Count = 0;
+
+            filtered.forEach((card, index) => {
+                card.style.display = 'flex';
+                if (index % 2 === 0) {
+                    row1Count++;
+                    mobileTrack1.appendChild(card);
+                } else {
+                    row2Count++;
+                    mobileTrack2.appendChild(card);
+                }
+            });
+
+            mobileTrack1.style.display = row1Count > 0 ? 'flex' : 'none';
+            mobileTrack2.style.display = row2Count > 0 ? 'flex' : 'none';
+            mobileTrack1.scrollLeft = 0;
+            mobileTrack2.scrollLeft = 0;
+        }
+
+        function renderDesktopGrid(filtered) {
+            if (portfolioGrid) {
+                allCards.forEach(card => {
+                    if (card.parentElement !== portfolioGrid) {
+                        portfolioGrid.appendChild(card);
+                    }
+                });
+            }
+
             const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
 
             if (currentPage >= totalPages) {
@@ -650,37 +865,28 @@
             const startIndex = currentPage * ITEMS_PER_PAGE;
             const endIndex = startIndex + ITEMS_PER_PAGE;
 
-            // Hide all cards first
             allCards.forEach(card => {
                 card.style.display = 'none';
             });
 
-            // Show only the 6 items for current page
             filtered.slice(startIndex, endIndex).forEach(card => {
                 card.style.display = 'flex';
             });
 
-            // Update Nav Buttons State
             if (prevBtn && nextBtn) {
                 prevBtn.disabled = (currentPage === 0);
                 nextBtn.disabled = (currentPage >= totalPages - 1);
 
-                // Show/hide arrow controls if total items <= 6
                 if (carouselControls) {
-                    if (totalPages <= 1) {
-                        carouselControls.classList.add('hidden');
-                    } else {
-                        carouselControls.classList.remove('hidden');
-                    }
+                    carouselControls.classList.toggle('sm:hidden', totalPages <= 1);
+                    carouselControls.classList.toggle('sm:flex', totalPages > 1);
                 }
             }
 
-            // Update Page Counter (e.g., "01 / 04")
             if (pageCounter) {
                 pageCounter.textContent = `${String(currentPage + 1).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`;
             }
 
-            // Update Pagination Dots
             if (paginationContainer) {
                 if (totalPages <= 1) {
                     paginationContainer.innerHTML = '';
@@ -698,7 +904,6 @@
                     }
                     paginationContainer.innerHTML = dotsHtml;
 
-                    // Add click listeners to dots
                     paginationContainer.querySelectorAll('.portfolio-dot').forEach(dot => {
                         dot.addEventListener('click', function() {
                             const targetPage = parseInt(this.getAttribute('data-page'), 10);
@@ -713,12 +918,23 @@
             }
         }
 
+        function renderPage() {
+            const filtered = getFilteredCards();
+            const isMobile = window.innerWidth < MOBILE_BREAKPOINT;
+            lastIsMobile = isMobile;
+
+            if (isMobile) {
+                renderMobileCarousels(filtered);
+            } else {
+                renderDesktopGrid(filtered);
+            }
+        }
+
         function scrollToGrid() {
-            const grid = document.getElementById('portfolio-grid');
-            if (grid) {
-                const rect = grid.getBoundingClientRect();
+            if (portfolioGrid) {
+                const rect = portfolioGrid.getBoundingClientRect();
                 if (rect.top < 0) {
-                    grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    portfolioGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             }
         }
@@ -745,7 +961,6 @@
             });
         }
 
-        // Category Filter Buttons
         filterBtns.forEach(btn => {
             btn.addEventListener('click', function() {
                 currentFilter = this.getAttribute('data-filter');
@@ -762,8 +977,25 @@
             });
         });
 
-        // Initialize carousel on load
+        window.addEventListener('resize', function() {
+            const isMobile = window.innerWidth < MOBILE_BREAKPOINT;
+            if (isMobile !== lastIsMobile) {
+                renderPage();
+            }
+        });
+
         renderPage();
+
+        // Mobile-only Services Carousel controls & active dot sync
+        const servicesCarousel = createSnapCarousel({
+            track: document.getElementById('services-carousel'),
+            dotsContainer: document.getElementById('services-carousel-dots'),
+            prevBtn: document.getElementById('services-prev-btn'),
+            nextBtn: document.getElementById('services-next-btn'),
+            controlsContainer: document.getElementById('services-carousel-controls'),
+            dotLabelPrefix: 'Layanan',
+        });
+        servicesCarousel?.setCards(Array.from(document.querySelectorAll('.service-carousel-card')));
     });
 </script>
 

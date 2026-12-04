@@ -417,8 +417,11 @@ class AdminPanelProvider extends PanelProvider
                             height: 2.5rem !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > :is(.fi-ta-cell-title, .fi-ta-cell-name, .fi-ta-cell-company-name) {
-                            flex: 1 1 60% !important;
+                            flex: 1 1 100% !important;
                             min-width: 0 !important;
+                        }
+                        .fi-ta-table-stacked-on-mobile > tbody > tr:has(.fi-ta-image img) > :is(.fi-ta-cell-title, .fi-ta-cell-name, .fi-ta-cell-company-name) {
+                            flex: 1 1 calc(100% - 3.25rem) !important;
                         }
                         .fi-ta-table-stacked-on-mobile > tbody > tr > :is(.fi-ta-cell-title, .fi-ta-cell-name, .fi-ta-cell-company-name) .fi-ta-text-item-label {
                             font-size: 0.8125rem !important;
