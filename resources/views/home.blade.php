@@ -478,7 +478,6 @@
 {{-- ==========================================
      5. MITRA & REKANAN KAMPUS (#mitra)
      ========================================== --}}
-@if($partners->isNotEmpty())
 <section id="mitra" class="py-12 sm:py-14 bg-white border-b border-[#E2E8F0]">
     <div class="max-w-7xl 2xl:max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
         
@@ -491,27 +490,49 @@
             </p>
         </div>
 
-        <div id="partners-carousel"
-             class="grid grid-flow-col grid-rows-2 auto-cols-[46%] overflow-x-auto snap-x snap-mandatory gap-3.5 pt-1 pb-2 -mx-6 px-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:pt-0 sm:pb-0 sm:overflow-visible sm:grid-flow-row sm:grid-rows-none sm:grid-cols-3 lg:grid-cols-6 sm:gap-4">
-            @foreach($partners->take(18) as $partner)
-                <div class="snap-start scroll-ml-6 bg-[#F8FAFC] rounded-xl p-3.5 sm:p-4 border border-[#E2E8F0] flex flex-col items-center justify-center text-center transition-colors shadow-2xs hover:border-[#2B3990]">
-                    @if($partner->logo)
-                        <img src="{{ Storage::url($partner->logo) }}" 
-                             alt="{{ $partner->name }}" 
-                             class="h-8 w-auto object-contain mb-2 grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all">
-                    @else
-                        <div class="w-8 h-8 rounded-lg bg-[#EBF3FE] text-[#2B3990] font-bold flex items-center justify-center text-xs mb-1.5">
-                            {{ strtoupper(substr($partner->name, 0, 2)) }}
-                        </div>
-                    @endif
-                    <span class="text-xs font-semibold text-[#0F172A] leading-tight line-clamp-2">{{ $partner->name }}</span>
+        @if($partners->isEmpty())
+            <div class="text-center py-12 sm:py-16 bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] px-6 max-w-xl mx-auto">
+                <div class="w-12 h-12 rounded-full bg-white shadow-2xs flex items-center justify-center text-[#2B3990] mx-auto mb-3.5 border border-[#E2E8F0]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                 </div>
-            @endforeach
-        </div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0F172A]">Daftar Klien &amp; Mitra Segera Hadir</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    Saat ini kami sedang memperbarui daftar institusi dan mitra kerja sama yang akan ditampilkan di halaman ini.
+                </p>
+            </div>
+        @else
+            @php
+                $visiblePartners = $partners->take(18);
+                $mobilePartnerLayoutClass = $visiblePartners->count() > 4
+                    ? 'grid grid-flow-col grid-rows-2 auto-cols-[46%] overflow-x-auto snap-x snap-mandatory gap-3.5 pt-2 pb-3 -mx-6 px-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden'
+                    : 'grid grid-cols-2 gap-3.5 pt-1 pb-2';
+            @endphp
+            <div id="partners-carousel"
+                 class="{{ $mobilePartnerLayoutClass }} sm:mx-0 sm:px-0 sm:pt-1 sm:pb-2 sm:overflow-visible sm:flex sm:flex-wrap sm:justify-center sm:gap-4">
+                @foreach($visiblePartners as $partner)
+                    <div class="snap-start scroll-ml-6 sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-5rem)/6)] bg-white rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-between text-center transition-transform duration-300 hover:scale-[1.04] hover:-translate-y-0.5">
+                        @if($partner->logo)
+                            <div class="h-16 sm:h-20 w-full flex items-center justify-center mb-3">
+                                <img src="{{ Storage::url($partner->logo) }}"
+                                     alt="{{ $partner->name }}"
+                                     loading="lazy"
+                                     class="max-h-full max-w-[85%] w-auto h-full object-contain">
+                            </div>
+                        @else
+                            <div class="h-16 sm:h-20 w-full flex items-center justify-center mb-3">
+                                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#EBF3FE] text-[#2B3990] font-bold flex items-center justify-center text-base sm:text-lg">
+                                    {{ strtoupper(substr($partner->name, 0, 2)) }}
+                                </div>
+                            </div>
+                        @endif
+                        <span class="text-xs font-semibold text-[#0F172A] leading-snug line-clamp-2 min-h-[2rem] flex items-center justify-center">{{ $partner->name }}</span>
+                    </div>
+                @endforeach
+            </div>
+        @endif
 
     </div>
 </section>
-@endif
 
 {{-- ==========================================
      6. HUBUNGI KAMI (#kontak)

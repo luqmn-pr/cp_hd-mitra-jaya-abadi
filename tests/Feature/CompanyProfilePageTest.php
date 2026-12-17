@@ -36,6 +36,9 @@ class CompanyProfilePageTest extends TestCase
         $response->assertSee('images/logo-icon.svg');
         $response->assertSee('Percetakan');
         $response->assertSee('Konveksi');
+        $response->assertDontSee('aria-label="Instagram"', false);
+        $response->assertDontSee('aria-label="Facebook"', false);
+        $response->assertDontSee('aria-label="LinkedIn"', false);
         $response->assertSee('hidden lg:block lg:col-span-6', false);
         $response->assertSee('id="services-carousel"', false);
         $response->assertSee('id="services-carousel-controls"', false);
@@ -44,6 +47,8 @@ class CompanyProfilePageTest extends TestCase
         $response->assertSee('id="portfolio-mobile-track-2"', false);
         $response->assertDontSee('id="portfolio-mobile-controls-1"', false);
         $response->assertSee('id="partners-carousel"', false);
+        $response->assertSee('hover:scale-[1.04]', false);
+        $response->assertDontSee('grayscale opacity-75', false);
     }
 
     public function test_homepage_renders_clean_empty_state_when_portfolios_and_partners_are_empty(): void
@@ -56,6 +61,8 @@ class CompanyProfilePageTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Portofolio Perusahaan');
         $response->assertSee('Dokumentasi Portofolio Segera Hadir');
+        $response->assertSee('Klien &amp; Mitra Kami', false);
+        $response->assertSee('Daftar Klien &amp; Mitra Segera Hadir', false);
         $response->assertDontSee('0 Proyek');
         $response->assertDontSee('id="portfolio-grid"', false);
         $response->assertDontSee('id="partners-carousel"', false);
